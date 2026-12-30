@@ -1,7 +1,8 @@
 name: Radar
 on:
   schedule:
-    - cron: "17 * * * *"
+    # Twice an hour, because GitHub often delays or drops a scheduled run.
+    - cron: "11,41 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -18,7 +19,7 @@ jobs:
     timeout-minutes: 25
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Bring back saved history
@@ -64,4 +65,12 @@ jobs:
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub sometimes cannot see the upload for a moment.
+      - name: Wait before trying again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
