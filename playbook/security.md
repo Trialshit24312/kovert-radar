@@ -17,7 +17,7 @@ reviewed: 2026-12-30
 
 ## Right now
 
-- REA connects a coding agent to Ghidra, IDA or Hopper and shows its evidence. ([REA](https://github.com/morluto/rea))
+- Wait on REA. In October a fake copy was flagged as a trojan, and the real setup edits the settings of your agent. If the owner still wants it, use only the official repo and a virtual machine. ([fact check](https://pasqualepillitteri.it/en/news/23845/rea-reverse-engineer-anything-github-true-false))
 - GGUF Radar checks local AI model files for malware without running them. ([GGUF Radar](https://github.com/Root0ne/gguf-radar))
 - ByteDance's UI-TARS MCP servers are under attack in HTTP mode, and the npm version has no fix. ([BleepingComputer](https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/))
 - Claude Desktop had a hidden device check in December. Updating the app removes it. ([Anthropic](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))

@@ -75,6 +75,16 @@ def rank_repos(repos, history, now):
     return {"new": fresh, "established": older, "tracked": len(rows)}
 
 
+def rank_tools(tools, history, now):
+    """Measured growth first. Until there is some, the average since launch decides the order."""
+    pace = lambda r: r["growth"]["per_day"] if r["growth"]["per_day"] is not None else r["stars"] / max(1, (now - r["created"]) / DAY)
+    out = []
+    for area in ("Roblox", "Blender"):
+        rows = rank_repos([t for t in tools if t["area"] == area], history, now)
+        out += sorted(rows["new"] + rows["established"], key=lambda r: -pace(r))[:25]
+    return out
+
+
 def build(cfg, state, now):
     state.setdefault("sources", {}); state.setdefault("stars", {}); state.setdefault("hiring", {})
 
@@ -103,6 +113,10 @@ def build(cfg, state, now):
     hn = run_source("Hacker News", lambda: sources.fetch_hn(cfg, now), state, now) or []
     news = run_source("News", lambda: sources.fetch_news(cfg, now), state, now) or []
     packages = run_source("Downloads", lambda: sources.fetch_packages(cfg, now), state, now, 20 * HOUR) or []
+    roblox = run_source("Roblox charts", lambda: sources.fetch_roblox(cfg, now), state, now) or []
+    tools = run_source("Game tools", lambda: sources.fetch_game_tools(cfg, now), state, now, 3 * HOUR) or []
+    if state["sources"]["Game tools"]["ok_at"] == now:
+        remember_stars(state["stars"], tools, now)
     hiring = run_source("Hiring posts", skills, state, now, 20 * HOUR, 3)
 
     return {
@@ -116,6 +130,7 @@ def build(cfg, state, now):
         "arena": arena, "spaces": spaces, "mcp": mcp, "show": show, "advisories": advisories[:40], "status": status,
         "papers": papers, "talk": hn[:25], "news": [n for n in news if n.get("kind", "news") == "news"][:60],
         "safety_news": [n for n in news if n.get("kind") == "safety"][:25], "products": [n for n in news if n.get("kind") == "products"], "packages": packages, "skills": hiring,
+        "roblox": roblox, "game_tools": rank_tools(tools, state["stars"], now), "game_news": [n for n in news if n.get("kind") == "games"],
     }
 
 

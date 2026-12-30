@@ -129,6 +129,15 @@ def numbers(data, brief, topic):
     fresh = [f"{r['name']} {safe(r['tag'])} ({time.strftime('%b %-d', time.gmtime(r['at']))})" for r in data.get("releases") or [] if r["name"] in TOOLS.get(topic, []) and safe(r["tag"]) and safe(r["name"])]
     if fresh:
         out.append("Latest versions: " + ", ".join(fresh) + ".")
+    if topic == "games":
+        plain = lambda n: safe(re.sub(r"['’!?;]", "", n))
+        for b in data.get("roblox") or []:
+            rows = [f"{plain(g['name'])} {g['players'] // 1000}K" for g in b["games"][:8] if plain(g["name"])]
+            if rows and safe(b["label"]):
+                out.append(f"Roblox, {safe(b['label']).lower()}, players now: " + ", ".join(rows) + ".")
+        rising = next((b for b in data.get("roblox") or [] if b["id"] == "top-trending"), None)
+        if rising:
+            out.append(f"Game types among the {int(rising['of'])} fastest rising: " + ", ".join(f"{safe(k)} {int(n)}" for k, n in rising["kinds"] if safe(k)) + ".")
     if topic in ("coding", "security", "automation", "downloads"):
         by = {}
         for a in data.get("advisories") or []:

@@ -108,19 +108,24 @@
       "name": "REA",
       "repo": "morluto/rea",
       "url": "https://github.com/morluto/rea",
-      "verdict": "try",
+      "verdict": "wait",
       "category": "Security",
       "what": "Lets a coding agent take an app or game apart and explain how a feature works, with the evidence shown.",
-      "why": "It connects to Ghidra, IDA or Hopper and ships worked examples, including CTF puzzles, so it is good for learning reverse engineering.",
+      "why": "The project looks real and works with Ghidra, IDA and Hopper, but in October antivirus tools flagged a fake copy as a trojan. That copy is offline now, and the official README warns people where to download.",
       "helps": [
         "Reverse engineering",
         "Learning"
       ],
       "license": "MIT",
       "upkeep": "Updated today, about 9 months old",
-      "risk": "Setup edits your agent's settings, though it backs them up first. Only take apart software you are allowed to.",
-      "get": "npx rea-agents setup",
-      "checked": "Read the README and confirmed the npm package points to this repo. Not run."
+      "risk": "Only use github.com/morluto/rea, rea.tools or the rea-agents npm package. Setup also edits your agent's settings, so run it in a virtual machine.",
+      "checked": "Read the README and confirmed the npm package points to this repo. Not run.",
+      "links": [
+        {
+          "label": "Fact check",
+          "url": "https://pasqualepillitteri.it/en/news/23845/rea-reverse-engineer-anything-github-true-false"
+        }
+      ]
     },
     {
       "name": "Sculta",

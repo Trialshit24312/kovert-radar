@@ -23,8 +23,8 @@ p{margin:.3rem 0;max-width:62ch}
 .find svg{display:block;width:1.3rem;height:1.3rem;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 .brand{margin-right:auto}
 .tabs{position:fixed;inset:auto 0 0;z-index:5;background:var(--deep);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(7,auto);justify-content:space-between;padding-inline:.35rem}
-.tabs a{display:grid;place-items:center;min-height:3.4rem;padding-inline:.28rem;text-decoration:none;font-size:.84rem;font-weight:560;color:var(--ink2);border-top:3px solid transparent}
+.tabs .wrap{display:grid;grid-template-columns:repeat(8,auto);justify-content:space-between;padding-inline:.35rem}
+.tabs a{display:grid;place-items:center;min-height:3.4rem;padding-inline:.16rem;text-decoration:none;font-size:clamp(.72rem,3.35vw,.84rem);font-weight:560;color:var(--ink2);border-top:3px solid transparent}
 .tabs a[aria-current]{color:var(--ink);font-weight:740;border-color:var(--mark)}
 main{padding-block:.6rem 1rem;min-height:70vh}
 .lead{margin-bottom:.4rem}

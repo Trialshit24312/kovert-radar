@@ -14,6 +14,10 @@ CATEGORIES = [
 ]
 BAIT = re.compile(r"\b(crack(?:ed)?|keygen|activator|aimbot|free.?download|unlocked.?premium|account.?generator|wallet.?(?:drainer|finder)|airdrop|jailbreaks?|uncensored|undetect(?:ed|able)|anti.?detect\w*|face.?swap|deepfake|nsfw|nudify|swap.a.person|undress|heretic|abliterat\w*|obliterat\w*)\b|破甲|反检测", re.I)
 
+# Game searches are full of cheats, and those are a common way to spread malware.
+CHEATS = re.compile(r"\b(cheats?|hacks?|(?<!anti )exploits?(?! ?proof)|executors?|script.?hubs?|aimbot|wallhack|esp|spoofers?|injectors?|dll|auto.?farm\w*|dupes?|"
+                    r"free.?robux|robux.?(?:generator|hack)|bypass\w*|macros?|triggerbot|silent.?aim|solara|synapse|krnl|xeno|keyless|unlockers?|undetected)\b", re.I)
+
 
 def category(name, description, topics):
     # The project's own name and description say more than its tags do.
@@ -26,6 +30,11 @@ def category(name, description, topics):
 
 def is_bait(name, description):
     return bool(BAIT.search(f"{name} {description or ''}"))
+
+
+def is_cheat(name, description, topics):
+    words = re.sub(r"[-_/]", " ", f"{name} {description or ''} {' '.join(topics or [])}")
+    return bool(CHEATS.search(words))
 
 
 def growth(stars, created, points, now=None):

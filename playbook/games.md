@@ -17,8 +17,13 @@ reviewed: 2026-12-30
 
 ## Right now
 
-- Sculta lets an agent build and check 3D models from short scripts without Blender. It is 4 weeks old, so try it on something small. ([Sculta](https://github.com/wrong-nebula/sculta))
-- For finished art, Blender with an agent is still the safer path. (radar)
+- Roblox Studio has its own MCP server, so Claude can read, edit and playtest the open place. Save a version first, because some edits cannot be undone. ([Roblox docs](https://create.roblox.com/docs/studio/mcp))
+- Blender 5.1 and newer has an official add-on that connects Claude to the open scene. It runs AI-written code with no guard rails, so work on a copy and close Blender when done. ([Blender](https://www.blender.org/?p=96198))
+- Before writing Luau, read the matching guide in roblox-skills. Its examples are type-checked against the December 2026 Studio. ([roblox-skills](https://github.com/EL4CTEO/roblox-skills))
+- For game models, blender-skills covers triangle budgets, UVs and checking the export by opening it again. ([blender-skills](https://github.com/EL4CTEO/blender-skills))
+- Late 2026 Roblox hits always show the next goal, such as a rarer pet to unlock. The steal craze is cooling, so do not copy it as is. ([Samu-Rox Studio](https://note.com/samurox_studio/n/n959071ce19b9?hl=en))
+- Sculta builds and checks 3D models from short scripts without Blender. It is 4 weeks old, so try it on something small. ([Sculta](https://github.com/wrong-nebula/sculta))
+- Stay away from Roblox executors, script hubs and spoofers. They break the rules and often carry malware. (radar)
 
 ## Done means
 

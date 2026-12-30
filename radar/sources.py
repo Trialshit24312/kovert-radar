@@ -26,7 +26,7 @@ def epoch(text):
 
 
 def clean(text, limit=220):
-    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text or ""))).strip()
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>|<[a-z][^>]*$", " ", html.unescape(text or ""))).strip()
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
 
 
@@ -78,6 +78,42 @@ def fetch_repos(cfg, now, pause=2.2):
     return list(found.values())
 
 
+def pick_game_tools(items, area, now):
+    """Keeps real tools: a license, some forks for the stars, and nothing that looks like a cheat."""
+    out = []
+    for r in items:
+        if score.is_bait(r["full_name"], r.get("description")) or score.is_cheat(r["full_name"], r.get("description"), r.get("topics")):
+            continue
+        row = parse_repo(r)
+        if row["license"] and not row["archived"] and row["forks"] * 100 >= row["stars"] and now - row["pushed"] < 60 * DAY:
+            words = f"{r['full_name']} {r.get('description') or ''}".lower()
+            named = [a for a in ("Roblox", "Blender") if a.lower() in words]
+            out.append(row | {"area": named[0] if len(named) == 1 else area})
+    return out
+
+
+def fetch_game_tools(cfg, now, pause=2.2):
+    day = lambda n: iso(now - n * DAY)[:10]
+    found, failed, asked = {}, 0, 0
+    for group in cfg["game_tools"]:
+        for q in group["find"]:
+            for rule in (f"created:>{day(180)} stars:>40", f"stars:>400 pushed:>{day(45)}"):
+                asked += 1
+                time.sleep(pause)
+                try:
+                    items = net.get_json("https://api.github.com/search/repositories?" + urllib.parse.urlencode(
+                        {"q": f"{q} {rule}", "sort": "stars", "order": "desc", "per_page": 30}))["items"]
+                except Exception as e:
+                    failed += 1
+                    print(f"  game search {q} {rule}: {e}")
+                    continue
+                for row in pick_game_tools(items, group["area"], now):
+                    found.setdefault(row["name"], row)
+    if failed > asked // 3 or not found:
+        raise RuntimeError(f"{failed} of {asked} game searches failed")
+    return list(found.values())
+
+
 def fetch_releases(cfg, now):
     out, last_error = [], None
     for name in cfg["watch_releases"]:
@@ -89,6 +125,42 @@ def fetch_releases(cfg, now):
     if not out:
         raise last_error or RuntimeError("no releases")
     return sorted(out, key=lambda r: -r["at"])
+
+
+# Roblox ---------------------------------------------------------------
+
+def game_name(text):
+    """Drops the [UPDATE] tags and emoji that games put around their real name."""
+    plain = re.sub(r"[^\w\s.,:;!?&'’()+-]", " ", re.sub(r"\[[^\]]*\]|【[^】]*】", " ", text or ""))
+    plain = re.sub(r"\s+", " ", plain).strip(" -:.,;")
+    return plain[:70] or clean(text, 70)
+
+
+def parse_roblox(doc, wanted=("top-playing-now", "top-trending", "up-and-coming")):
+    boards = []
+    for s in doc.get("sorts") or []:
+        games = [g for g in s.get("games") or [] if not g.get("isSponsored") and g.get("contentMaturity") != "restricted" and g.get("rootPlaceId")]
+        if s.get("sortId") not in wanted or not games:
+            continue
+        kinds = {}
+        for g in games:
+            if g.get("genreL1"):
+                kinds[g["genreL1"]] = kinds.get(g["genreL1"], 0) + 1
+        rows = []
+        for g in games[:15]:
+            up, down = g.get("totalUpVotes") or 0, g.get("totalDownVotes") or 0
+            rows.append({"name": game_name(g["name"]), "url": f"https://www.roblox.com/games/{int(g['rootPlaceId'])}", "players": g.get("playerCount") or 0,
+                         "liked": round(100 * up / (up + down)) if up + down >= 100 else None, "kind": clean(g.get("genreL1"), 30)})
+        boards.append({"id": s["sortId"], "label": clean(s.get("sortDisplayName"), 40), "note": clean((s.get("topicLayoutData") or {}).get("infoText"), 160),
+                       "of": len(games), "kinds": sorted(kinds.items(), key=lambda k: -k[1])[:5], "games": rows})
+    return sorted(boards, key=lambda b: wanted.index(b["id"]))
+
+
+def fetch_roblox(cfg, now):
+    boards = parse_roblox(net.get_json("https://apis.roblox.com/explore-api/v1/get-sorts?sessionId=1&device=computer&country=all"))
+    if not boards:
+        raise RuntimeError("Roblox sent no charts")
+    return boards
 
 
 # Models ---------------------------------------------------------------

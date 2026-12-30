@@ -252,6 +252,18 @@
    "name": "Product Hunt",
    "url": "https://www.producthunt.com/feed?category=artificial-intelligence",
    "kind": "products"
+  },
+  {
+   "name": "Roblox",
+   "url": "https://devforum.roblox.com/c/updates/announcements/36.rss",
+   "kind": "games",
+   "days": 30
+  },
+  {
+   "name": "BlenderNation",
+   "url": "https://www.blendernation.com/feed/",
+   "kind": "games",
+   "days": 7
   }
  ],
  "extra_searches": [
@@ -381,5 +393,25 @@
    "text_to_video",
    "Making video"
   ]
+ ],
+ "game_tools": [
+  {
+   "area": "Roblox",
+   "find": [
+    "topic:roblox",
+    "topic:roblox-studio",
+    "roblox mcp in:name,description",
+    "roblox skills in:name,description"
+   ]
+  },
+  {
+   "area": "Blender",
+   "find": [
+    "topic:blender",
+    "topic:blender-addon",
+    "blender mcp in:name,description",
+    "blender skills in:name,description"
+   ]
+  }
  ]
 }

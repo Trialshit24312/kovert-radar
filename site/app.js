@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const TABS = [["today", "Today"], ["get", "Get"], ["repos", "Repos"], ["meta", "Meta"], ["skills", "Skills"], ["market", "Market"], ["safety", "Safety"]];
+  const TABS = [["today", "Today"], ["get", "Get"], ["repos", "Repos"], ["meta", "Meta"], ["skills", "Skills"], ["market", "Market"], ["games", "Games"], ["safety", "Safety"]];
   const VERDICT = { download: "Download", try: "Try", wait: "Wait", skip: "Skip" };
   const SECTORS = ["Agents", "Coding", "Models", "Creative", "Knowledge", "Security"];
   const $ = (id) => document.getElementById(id);
@@ -151,6 +151,21 @@
     return section("Leaderboards", null, h("p", { class: "sub" }, "People vote on two answers without knowing which model wrote them. Data from ", link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena"), ", CC BY 4.0."), box, out);
   }
 
+  // Roblox charts, one at a time.
+  function charts() {
+    const B = list("roblox");
+    if (!B.length) return null;
+    const out = h("div", { "aria-live": "polite" }), box = h("div", { class: "chips" });
+    const draw = (b) => out.replaceChildren(
+      b.note ? h("p", { class: "sub" }, b.note) : "",
+      h("table", { class: "table rank" }, h("thead", {}, h("tr", {}, h("th", {}, "Game"), h("th", {}, "Players"), h("th", {}, "Liked"))),
+        h("tbody", {}, b.games.map((g, i) => h("tr", {}, h("td", {}, h("div", { class: "ranking" }, h("span", { class: "place" }, i + 1), h("span", {}, link(g.url, g.name), h("div", { class: "sub" }, g.kind)))), h("td", { class: "num" }, compact(g.players)), h("td", { class: "num" }, g.liked == null ? "" : `${g.liked}%`))))),
+      b.kinds.length ? h("p", { class: "sub" }, `Most common types in the full list of ${b.of}: ${b.kinds.map(([k, n]) => `${k} (${n})`).join(", ")}.`) : "");
+    B.forEach((b, i) => box.append(h("button", { type: "button", "aria-pressed": String(i === 0), onclick: (e) => { box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === e.currentTarget))); draw(b); } }, b.label)));
+    draw(B[0]);
+    return section("Roblox charts", "Straight from Roblox, updated every hour.", box, out);
+  }
+
   // One row per package, worst first, with the version that fixes everything.
   const RANK = ["critical", "high", "medium", "low", "unknown"];
   const newer = (a, b) => { const x = a.split(/\D+/).map(Number), y = b.split(/\D+/).map(Number); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
@@ -293,6 +308,17 @@
         list("products").length ? section("New AI products", "Launched on Product Hunt this week.", more(data.products, (p) => row(p.title, p.url, ago(p.at)), 8)) : null,
       ];
     },
+    games() {
+      const T = list("game_tools"), N = list("game_news"), tools = (area) => T.filter((r) => r.area === area);
+      return [
+        h("h1", {}, "Roblox and Blender"),
+        h("p", { class: "sub" }, "What people are playing, what Roblox changed, and new tools for making games and 3D models."),
+        charts(),
+        N.length ? section("News for makers", "Roblox announcements and Blender news.", more(N, (n) => row(n.title, n.url, `${n.from}, ${ago(n.at)}`), 6)) : null,
+        ...["Roblox", "Blender"].map((area) => tools(area).length ? section(`${area} tools`, "Fastest growing first. Rules made these calls and nobody has read the project yet. Cheats and projects without a license are left out.", more(tools(area), repo, 6)) : null),
+        !T.length && !N.length && !list("roblox").length ? waiting("Game news and tools") : null,
+      ];
+    },
     safety() {
       const A = list("advisories"), S = list("status");
       return [
@@ -367,6 +393,7 @@
     });
     add("Pick", picks(), (p) => [p.name, p.url, `${VERDICT[p.verdict]}. ${p.what}`]);
     add("Repo", allRepos(), (r) => [r.name, r.url, r.about]);
+    add("Game tool", data.game_tools, (r) => [r.name, r.url, `${r.area}. ${r.about}`]);
     add("Model", data.models.new, (m) => [m.name, m.url, `${money(m.in)} in, ${money(m.out)} out per million tokens`]);
     add("Free model", data.models.free, (m) => [m.name, m.url]);
     add("Open model", data.models.trending, (m) => [m.name, m.url, m.job]);
@@ -375,7 +402,7 @@
     add("New project", data.show, (m) => [m.title, m.url]);
     add("New version", data.releases, (m) => [m.name, m.url, m.tag]);
     add("Security alert", data.advisories, (m) => [m.title, m.url, m.package]);
-    add("News", [...data.news, ...list("safety_news")], (m) => [m.title, m.url, m.from]);
+    add("News", [...data.news, ...list("safety_news"), ...list("game_news")], (m) => [m.title, m.url, m.from]);
     add("Discussion", data.talk, (m) => [m.title, m.url]);
     add("Product", data.products, (m) => [m.title, m.url]);
     add("Paper", data.papers, (m) => [m.title, m.url]);
