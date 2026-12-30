@@ -119,6 +119,62 @@ class Skills(unittest.TestCase):
         self.assertEqual((r["month"], r["rows"][0]["share"], r["rows"][0]["change"]), ("Dec", 20.0, 10.0))
 
 
+class Pay(unittest.TestCase):
+    def test_reads_yearly_pay_only(self):
+        for text, want in [("$150k - $200k + equity", 175), ("Salary: $120,000-$180,000", 150), ("$150-200k", 175), ("US$140K to US$160K", 150),
+                           ("pays $180k", 180), ("$80/hour", None), ("raised $50M", None), ("we raised $120 million, pay $100k-$140k", 120),
+                           ("$90 - $120 per hour", None), ("no pay listed", None), ("ARR $25k", None)]:
+            self.assertEqual(sources.yearly_pay(text), want, text)
+
+    def test_pay_needs_ten_posts_and_supply_is_a_share(self):
+        def m(n): return {"month": "Dec", "url": "u", "posts": 200, "counts": {"RAG": 40}, "pay": {"RAG": [150] * n}, "all_pay": [150] * n}
+        seekers = [{"month": "Dec", "url": "s", "posts": 100, "counts": {"RAG": 5}}]
+        self.assertIsNone(sources.rank_skills([m(9)])["rows"][0]["pay"])
+        row = sources.rank_skills([m(10)], seekers)["rows"][0]
+        self.assertEqual((row["pay"], row["have"]), (150, 5.0))
+
+
+class NewSources(unittest.TestCase):
+    def test_free_and_retiring(self):
+        doc = {"data": [{"id": "a/x:free", "name": "X (free)", "created": 1}, {"id": "a/x", "name": "X", "expiration_date": "2027-01-10"},
+                        {"id": "a/y", "expiration_date": None}, {"id": "a/z", "expiration_date": "2025-01-01"}]}
+        self.assertEqual([m["name"] for m in sources.parse_free(doc)], ["X"])
+        self.assertEqual([m["name"] for m in sources.parse_retiring(doc, NOW)], ["X"])
+
+    def test_arena(self):
+        row = lambda n, l: {"row": {"model_name": n, "organization": "o", "license": l, "rating": 1500.6, "vote_count": 10.0, "leaderboard_publish_date": "2026-12-28"}}
+        out = sources.parse_arena({"rows": [row("A", "Proprietary"), row("A", "Proprietary"), row("B", "MIT")]})
+        self.assertEqual([(r["name"], r["score"], r["open"]) for r in out], [("A", 1501, False), ("B", 1501, True)])
+
+    def test_face_swap_apps_are_dropped(self):
+        out = sources.parse_spaces([{"id": "x/bfs-best-face-swap", "cardData": {}}, {"id": "x/ok", "cardData": {"title": "Fine", "short_description": "d"}}, {"id": "x/plain"}])
+        self.assertEqual([s["name"] for s in out], ["Fine", "plain"])
+
+    def test_mcp_needs_a_github_repo_and_a_recent_date(self):
+        def s(url, day, status="active"): return {"server": {"name": "n/s", "repository": {"url": url}}, "_meta": {"io.modelcontextprotocol.registry/official": {"status": status, "publishedAt": f"2026-12-{day}T00:00:00.123456789Z"}}}
+        doc = {"servers": [s("https://github.com/a/b.git", 28), s("https://evil.com/a/b", 28), s("https://github.com/a/c", "01"), s("https://github.com/a/d", 28, "deleted"), {"server": {"name": "x"}}]}
+        self.assertEqual([x["repo"] for x in sources.parse_mcp(doc, NOW)], ["a/b"])
+
+    def test_advisories(self):
+        adv = lambda n, **k: {"ghsa_id": "G" + n, "summary": "s", "severity": "high", "published_at": "2026-12-16T18:30:48Z", "html_url": "https://github.com/advisories/G",
+                              "vulnerabilities": [{"package": {"name": n}, "first_patched_version": "1.2"}]} | k
+        out = sources.parse_advisories([adv("vLLM"), adv("other"), adv("vllm", withdrawn_at="2026-12-17T00:00:00Z")], {"vllm"})
+        self.assertEqual([(a["package"], a["fixed"]) for a in out], [("vLLM", "1.2")])
+
+    def test_status_open_until_resolved(self):
+        def e(title, body, when): return f"<entry><title>{title}</title><published>{when}</published><link href='https://s.com/1'/><content>{body}</content></entry>"
+        raw = ("<feed xmlns='http://www.w3.org/2005/Atom'>" + e("Now", "&lt;b&gt;Investigating&lt;/b&gt;", "2026-12-30T14:00:00Z") + e("Old", "Resolved - fixed. Investigating", "2026-12-29T00:00:00Z")
+               + e("Plan", "Scheduled - upgrade", "2026-12-30T13:00:00Z") + e("Stale", "Monitoring", "2026-12-01T00:00:00Z") + "</feed>").encode()
+        s = sources.parse_status("X", "https://s.com", raw, NOW)
+        self.assertEqual(([d["title"] for d in s["down"]], s["week"], s["last"]["title"]), (["Now"], 3, "Now"))
+
+    def test_first_version_state_still_loads(self):
+        state = {"sources": {"Model prices": {"data": [{"id": "a", "name": "A", "url": "u", "in": 1, "out": 2, "at": NOW, "context": 1}], "ok_at": NOW, "error": None}}}
+        with mock.patch.object(net, "get", side_effect=OSError("down")), mock.patch("time.sleep"):
+            out = build.build(json.load(open("config.json")), state, NOW)
+        self.assertEqual(out["models"]["count"], 1)
+
+
 class Build(unittest.TestCase):
     def test_failed_source_keeps_last_good_data(self):
         state = {"sources": {}}

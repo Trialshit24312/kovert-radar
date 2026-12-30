@@ -86,9 +86,19 @@ def build(cfg, state, now):
     if state["sources"]["GitHub repos"]["ok_at"] == now:
         remember_stars(state["stars"], repos, now)
     releases = run_source("New versions", lambda: sources.fetch_releases(cfg, now), state, now) or []
-    models = run_source("Model prices", lambda: sources.fetch_openrouter(cfg, now), state, now) or []
+    market = run_source("Model prices", lambda: sources.fetch_openrouter(cfg, now), state, now) or {}
+    if isinstance(market, list):  # data saved by the first version
+        market = {"all": market}
+    models = market.get("all", [])
     moves = price_moves(state, models, now)
     trending = run_source("Trending models", lambda: sources.fetch_hf(cfg, now), state, now) or []
+    used = run_source("Most used models", lambda: sources.fetch_most_used(cfg, now), state, now) or []
+    arena = run_source("Arena leaderboards", lambda: sources.fetch_arena(cfg, now), state, now, 5 * HOUR) or []
+    spaces = run_source("Apps to try", lambda: sources.fetch_spaces(cfg, now), state, now, 3 * HOUR) or []
+    mcp = run_source("MCP servers", lambda: sources.fetch_mcp(cfg, now), state, now, 5 * HOUR) or []
+    show = run_source("New projects", lambda: sources.fetch_show(cfg, now), state, now) or []
+    advisories = run_source("Security alerts", lambda: sources.fetch_advisories(cfg, now), state, now) or []
+    status = run_source("Outages", lambda: sources.fetch_status(cfg, now), state, now) or []
     papers = run_source("Papers", lambda: sources.fetch_papers(cfg, now), state, now, 5 * HOUR) or []
     hn = run_source("Hacker News", lambda: sources.fetch_hn(cfg, now), state, now) or []
     news = run_source("News", lambda: sources.fetch_news(cfg, now), state, now) or []
@@ -101,8 +111,11 @@ def build(cfg, state, now):
         "repos": rank_repos(repos, state["stars"], now),
         "releases": releases,
         "models": {"new": [m for m in models if now - m["at"] <= 45 * DAY][:40], "moves": moves[::-1][:30],
-                   "trending": trending, "count": len(models)},
-        "papers": papers, "talk": hn[:25], "news": news[:40], "packages": packages, "skills": hiring,
+                   "trending": trending, "count": len(models), "used": used,
+                   "free": market.get("free", [])[:30], "retiring": market.get("retiring", [])},
+        "arena": arena, "spaces": spaces, "mcp": mcp, "show": show, "advisories": advisories[:40], "status": status,
+        "papers": papers, "talk": hn[:25], "news": [n for n in news if n.get("kind", "news") == "news"][:60],
+        "safety_news": [n for n in news if n.get("kind") == "safety"][:25], "products": [n for n in news if n.get("kind") == "products"], "packages": packages, "skills": hiring,
     }
 
 

@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const TABS = [["today", "Today"], ["get", "Get"], ["repos", "Repos"], ["meta", "Meta"], ["skills", "Skills"], ["market", "Market"]];
+  const TABS = [["today", "Today"], ["get", "Get"], ["repos", "Repos"], ["meta", "Meta"], ["skills", "Skills"], ["market", "Market"], ["safety", "Safety"]];
   const VERDICT = { download: "Download", try: "Try", wait: "Wait", skip: "Skip" };
   const SECTORS = ["Agents", "Coding", "Models", "Creative", "Knowledge", "Security"];
   const $ = (id) => document.getElementById(id);
@@ -41,7 +41,18 @@
   }
   const badge = (v) => h("span", { class: "v" }, h("svg:svg", { viewBox: "0 0 18 18", "aria-hidden": "true" }, glyph(v)), VERDICT[v]);
   const speed = (r) => r.growth.per_day == null ? "No trend yet" : `+${compact(r.growth.per_day)} stars a day`;
-  const section = (title, sub, ...body) => [h("h2", {}, title), sub && h("p", { class: "sub" }, sub), ...body];
+  const section = (title, sub, ...body) => [h("h2", { tabindex: -1 }, title), sub && h("p", { class: "sub" }, sub), ...body];
+  const list = (k) => (Array.isArray(data[k]) ? data[k] : []);
+  const row = (title, url, sub, about) => h("li", {}, h("h3", {}, link(url, title)), about && h("p", {}, about), sub && h("p", { class: "sub" }, sub));
+  // Buttons that jump to the sections of a long page.
+  function jumps(nodes) {
+    const heads = nodes.filter((n) => n.tagName === "H2");
+    if (heads.length < 3) return nodes;
+    const box = h("div", { class: "chips jumps", role: "group", "aria-label": "Jump to" }, heads.map((n) => h("button", { type: "button", onclick: () => { n.scrollIntoView(); n.focus({ preventScroll: true }); } }, n.textContent)));
+    const at = nodes.findIndex((n) => n.tagName === "UL" || n.tagName === "H2");
+    return [...nodes.slice(0, at), box, ...nodes.slice(at)];
+  }
+  const calendar = (d) => new Date(d + "T12:00").toLocaleDateString("en", { month: "short", day: "numeric" });
   function more(rows, draw, first = 8) {
     const ul = h("ul", { class: "list" }, rows.slice(0, first).map(draw));
     if (rows.length <= first) return ul;
@@ -112,13 +123,52 @@
       h("li", { class: "v" }, h("svg:svg", { viewBox: "0 0 18 18", "aria-hidden": "true" }, glyph(v)), t))), read];
   }
 
+  // Shown on Today only while something is down.
+  function outage() {
+    const down = list("status").flatMap((s) => s.down.map((d) => ({ ...d, who: s.name })));
+    return down.length ? h("div", { class: "alert", role: "status" }, h("strong", {}, "Having trouble right now"), down.map((d) => h("p", {}, `${d.who}: `, link(d.url, d.title)))) : null;
+  }
+  function coming() {
+    const today = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    const rows = [...((brief && brief.dates) || []).filter((d) => d.date >= today),
+      ...(data.models.retiring || []).slice(0, 12).map((m) => ({ date: new Date(m.on * 1000).toISOString().slice(0, 10), title: `${m.name} shuts down`, why: "It leaves OpenRouter on this date. Move anything that uses it.", links: [{ label: "Model page", url: m.url }] }))]
+      .sort((a, b) => a.date.localeCompare(b.date));
+    return rows.length ? section("Coming up", "Price changes, shutdowns and launches with a date.", more(rows, (d) => h("li", { class: "dated" }, h("span", { class: "num" }, calendar(d.date)), h("div", {}, h("h3", {}, d.title), h("p", {}, d.why), links(d.links))), 4)) : null;
+  }
+  // One board at a time, picked with buttons.
+  function boards() {
+    if (!list("arena").length) return null;
+    const out = h("div", { "aria-live": "polite" }), box = h("div", { class: "chips" });
+    const draw = (b) => out.replaceChildren(
+      h("table", { class: "table rank" }, h("thead", {}, h("tr", {}, h("th", {}, "Model"), h("th", {}, "Score"), h("th", {}, "Votes"))),
+        h("tbody", {}, b.top.map((m, i) => h("tr", {}, h("td", {}, h("span", { class: "place" }, i + 1), h("span", {}, m.name, m.open && h("span", { class: "sub" }, " open"))), h("td", { class: "num" }, m.score), h("td", { class: "num" }, compact(m.votes)))))),
+      b.best_open && b.best_open.place > b.top.length ? h("p", { class: "sub" }, `Best open model: ${b.best_open.name}, number ${b.best_open.place} with ${b.best_open.score}.`) : "",
+      h("p", { class: "sub" }, `Votes counted to ${calendar(b.date)}.`));
+    data.arena.forEach((b, i) => box.append(h("button", { type: "button", "aria-pressed": String(i === 0), onclick: (e) => { box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === e.currentTarget))); draw(b); } }, b.label)));
+    draw(data.arena[0]);
+    return section("Leaderboards", null, h("p", { class: "sub" }, "People vote on two answers without knowing which model wrote them. Data from ", link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena"), ", CC BY 4.0."), box, out);
+  }
+
+  function pay(s) {
+    const rows = s.rows.filter((r) => r.pay).sort((a, b) => b.pay - a.pay), max = Math.max(...rows.map((r) => r.pay));
+    return h("table", { class: "bars" }, h("thead", {}, h("tr", {}, h("th", {}, "Skill"), h("th", {}, "Middle salary"), h("th", { class: "num" }, "US$"))),
+      h("tbody", {}, rows.map((r) => h("tr", { title: `${r.name}: ${r.pay_posts} posts with pay` }, h("th", { scope: "row" }, r.name), h("td", {}, h("span", { class: "bar" }, h("i", { style: `width:${100 * r.pay / max}%` }))), h("td", { class: "num" }, `${r.pay}K`)))));
+  }
+  function rare(s) {
+    const rows = s.rows.filter((r) => r.have != null && r.posts >= 8).map((r) => ({ ...r, gap: r.share / Math.max(r.have, 100 / s.seekers.posts) })).sort((a, b) => b.gap - a.gap).slice(0, 10);
+    return h("table", { class: "table" }, h("thead", {}, h("tr", {}, h("th", {}, "Skill"), h("th", {}, "Jobs asking"), h("th", {}, "People offering"), h("th", {}, "Ratio"))),
+      h("tbody", {}, rows.map((r) => h("tr", {}, h("td", {}, r.name), h("td", { class: "num" }, `${r.share}%`), h("td", { class: "num" }, `${r.have}%`), h("td", { class: "num" }, `${r.gap.toFixed(1)}×`)))));
+  }
+
   const VIEWS = {
     today() {
       const talk = [...data.talk].slice(0, 25);
       return [
+        outage(),
         h("div", { class: "lead" }, h("h1", {}, brief ? brief.headline : "What is moving in AI")),
         brief ? h("p", { class: "sub" }, `Claude's brief for ${new Date(brief.date + "T12:00").toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric" })}`) : null,
         brief ? h("ul", { class: "list" }, brief.today.map(story)) : waiting("The daily brief"),
+        coming(),
         section("On the radar", "Tap a mark. The closer to the center, the more ready it is to install.", scope()),
         talk.length ? section("What people are talking about", "Top AI posts on Hacker News in the last two days.", more(talk, (t) => h("li", {}, h("h3", {}, link(t.url, t.title)),
           h("p", { class: "links" }, h("span", { class: "sub" }, `${t.points} points`), link(t.talk, `${t.comments} comments`))), 6)) : null,
@@ -145,6 +195,10 @@
             links(p.links),
             cmd ? h("div", { class: "get" }, h("code", { tabindex: 0 }, cmd), copy) : ok(p.get) ? h("div", { class: "get" }, h("a", { class: "btn", href: p.get, target: "_blank", rel: "noopener noreferrer" }, "Open download page")) : null);
         })) : waiting("Picks"),
+        (data.models.free || []).length ? section("Free models", "Free to use through OpenRouter, with daily limits. The provider may keep what you send, so leave out anything private.", more(data.models.free, (m) => row(m.name, m.url, [`Reads ${compact(m.context)} tokens`, m.sees.length && `sees ${m.sees.join(", ")}`].filter(Boolean).join(", ")), 6)) : null,
+        list("spaces").length ? section("Apps to try in your browser", "Trending on Hugging Face. Nothing to install, but other people run these, so don't upload private files.", more(data.spaces, (m) => row(m.name, m.url, `By ${m.by}, ${compact(m.likes)} likes`, m.about), 6)) : null,
+        list("mcp").length ? section("New and updated MCP servers", "They connect Claude and other agents to more tools. Listed in the official registry this week, most starred first. Being listed is not a safety check.", more(data.mcp, (m) => row(m.name, m.url, `${m.repo}, ${compact(m.stars)} stars, ${m.license && m.license !== "NOASSERTION" ? m.license + " license" : "custom or no license"}`, m.about), 6)) : null,
+        list("show").length ? section("Fresh projects", "What people built and showed on Hacker News in the last five days.", more(data.show, (t) => h("li", {}, h("h3", {}, link(t.url, t.title)), h("p", { class: "links" }, h("span", { class: "sub" }, `${t.points} points`), link(t.talk, `${t.comments} comments`))), 6)) : null,
       ];
     },
     repos() {
@@ -179,6 +233,8 @@
         h("p", { class: "sub" }, "The best pick for each job today. Claude writes this, so weigh the Claude picks with that in mind and check the linked scores."),
         brief ? h("ul", { class: "list" }, brief.meta.map((m) => h("li", {}, h("p", { class: "sub" }, m.job), h("h3", {}, m.pick), h("p", {}, m.why),
           h("dl", {}, [["Runner-up", m.runner], ["Replaced", m.replaced]].filter((x) => x[1]).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])), links(m.links)))) : waiting("The meta"),
+        boards(),
+        (data.models.used || []).length ? section("Most used models", "By tokens on OpenRouter in the last week. It shows what developers there really run, which is often what is cheap.", h("ol", { class: "ranked" }, data.models.used.slice(0, 10).map((m) => h("li", {}, link(m.url, m.name))))) : null,
         data.models.trending.length ? section("Open models people are trying", "Trending on Hugging Face.", more(data.models.trending, (m) => h("li", {}, h("h3", {}, link(m.url, m.name)),
           h("p", { class: "sub" }, [m.job, `${compact(m.downloads)} downloads`, m.license && m.license !== "other" ? `${m.license} license` : "custom or no license"].filter(Boolean).join(", "))), 6)) : null,
         data.releases.length ? section("New versions of big tools", null, more(data.releases, (r) => h("li", { }, h("div", { class: "head" }, h("h3", {}, link(r.url, r.name)), h("span", { class: "sub num" }, ago(r.at))), h("p", { class: "sub" }, r.tag)), 6)) : null,
@@ -198,6 +254,9 @@
               h("td", { class: "num" }, `${r.share}%`), h("td", { class: "num sub" }, r.change == null ? "" : `${r.change > 0 ? "+" : ""}${r.change}`))))),
           h("p", { class: "sub" }, "Change is in percentage points. This is one job board that leans toward startups."),
         ] : waiting("Hiring numbers")),
+        s && s.pay ? section("What it pays", `Middle yearly salary in posts that name a skill, from ${s.pay_posts} posts with pay listed over ${s.pay_months} months. All posts together: $${s.pay}K.`, pay(s)) : null,
+        s && s.seekers ? section("Where there is less competition", null,
+          h("p", { class: "sub" }, `Employers asking for a skill against people offering it, from ${s.seekers.posts} posts in `, link(s.seekers.url, `Who wants to be hired, ${s.seekers.month}`), ". Higher means fewer people per job."), rare(s)) : null,
       ];
     },
     market() {
@@ -215,7 +274,35 @@
         P.length ? section("Which tools are gaining users", "Downloads in the last 28 days against the 28 before. From npm and PyPI only, so automated installs count and other installers do not.", h("table", { class: "table" },
           h("thead", {}, h("tr", {}, h("th", {}, "Tool"), h("th", {}, "Downloads"), h("th", {}, "Change"))),
           h("tbody", {}, P.map((p) => h("tr", {}, h("td", {}, link(p.url, p.name)), h("td", { class: "num" }, compact(p.last)), h("td", { class: "num" }, `${p.change > 0 ? "+" : ""}${p.change}%`)))))) : null,
+        list("products").length ? section("New AI products", "Launched on Product Hunt this week.", more(data.products, (p) => row(p.title, p.url, ago(p.at)), 8)) : null,
       ];
+    },
+    safety() {
+      const A = list("advisories"), rank = ["critical", "high", "medium", "low", "unknown"], S = list("status");
+      return [
+        h("h1", {}, "What could bite you"),
+        h("p", { class: "sub" }, "Outages, security holes in AI tools, and attacks aimed at people who use them."),
+        brief && (brief.safety || []).length ? h("ul", { class: "list" }, brief.safety.map(story)) : null,
+        S.length ? section("Is it down?", "Read from each company's own status feed.", h("table", { class: "table" },
+          h("thead", {}, h("tr", {}, h("th", {}, "Service"), h("th", {}, "Now"), h("th", {}, "Problems this week"))),
+          h("tbody", {}, S.map((x) => h("tr", {}, h("td", {}, link(x.page, x.name), x.down.map((d) => h("div", { class: "sub" }, d.title))), h("td", {}, x.down.length ? h("strong", {}, "Trouble") : "Fine"), h("td", { class: "num" }, x.week)))))) : null,
+        A.length ? section("Security holes in AI tools", "From GitHub's reviewed advisories, last 60 days. If you use one of these, update to the fixed version.", more([...A].sort((a, b) => (b.at > data.at - 14 * 86400) - (a.at > data.at - 14 * 86400) || rank.indexOf(a.severity) - rank.indexOf(b.severity) || b.at - a.at), (a) =>
+          h("li", {}, h("div", { class: "head" }, h("h3", {}, link(a.url, a.title)), h("span", { class: `sev ${rank.includes(a.severity) ? a.severity : "unknown"}` }, a.severity)),
+            h("p", { class: "sub" }, `${a.package}, ${day(a.at)}. ${a.fixed ? `Fixed in ${a.fixed}` : "No fix yet"}.`)), 10)) : null,
+        list("safety_news").length ? section("Security news about AI", null, more(data.safety_news, (n) => row(n.title, n.url, `${n.from}, ${ago(n.at)}`), 8)) : null,
+      ];
+    },
+    search() {
+      const all = index(), out = h("div", { "aria-live": "polite" });
+      const draw = (text) => {
+        const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+        if (!words.length) { out.replaceChildren(h("p", { class: "empty" }, `Search ${all.length} things: repos, models, apps, MCP servers, news, papers and security alerts.`)); return; }
+        const hits = all.filter((x) => words.every((w) => x.key.includes(w))).sort((a, b) => b.title.toLowerCase().includes(words[0]) - a.title.toLowerCase().includes(words[0]));
+        out.replaceChildren(...[hits.length ? [h("p", { class: "sub" }, `${hits.length} found`), more(hits, (x) => row(x.title, x.url, x.kind, x.about), 25)] : h("p", { class: "empty" }, "Nothing found. Try one shorter word.")].flat(3));
+      };
+      const box = h("input", { type: "search", placeholder: "Search everything", "aria-label": "Search everything", oninput: (e) => draw(e.target.value) });
+      draw(""); setTimeout(() => box.focus({ preventScroll: true }), 0);
+      return [h("h1", {}, "Search"), h("div", { class: "tools" }, box), out];
     },
   };
 
@@ -236,18 +323,43 @@
   }
 
   let current = "today";
-  const fromHash = () => { const t = location.hash.slice(1); return TABS.some(([x]) => x === t) ? t : "today"; };
+  const fromHash = () => { const t = location.hash.slice(1); return VIEWS[t] ? t : "today"; };
   function go(e, t) {
     e.preventDefault();
     try { history.pushState(null, "", "#" + t); } catch { /* embedded page */ }
     current = t; show(true);
   }
+  function index() {
+    const seen = new Set(), out = [];
+    const add = (kind, rows, f) => (rows || []).forEach((r) => {
+      const [title, url, about] = f(r);
+      if (!title || seen.has(url + title)) return;
+      seen.add(url + title); out.push({ kind, title, url, about: about || "", key: `${kind} ${title} ${about || ""}`.toLowerCase() });
+    });
+    add("Pick", picks(), (p) => [p.name, p.url, `${VERDICT[p.verdict]}. ${p.what}`]);
+    add("Repo", allRepos(), (r) => [r.name, r.url, r.about]);
+    add("Model", data.models.new, (m) => [m.name, m.url, `${money(m.in)} in, ${money(m.out)} out per million tokens`]);
+    add("Free model", data.models.free, (m) => [m.name, m.url]);
+    add("Open model", data.models.trending, (m) => [m.name, m.url, m.job]);
+    add("App", data.spaces, (m) => [m.name, m.url, m.about]);
+    add("MCP server", data.mcp, (m) => [m.name, m.url, m.about]);
+    add("New project", data.show, (m) => [m.title, m.url]);
+    add("New version", data.releases, (m) => [m.name, m.url, m.tag]);
+    add("Security alert", data.advisories, (m) => [m.title, m.url, m.package]);
+    add("News", [...data.news, ...list("safety_news")], (m) => [m.title, m.url, m.from]);
+    add("Discussion", data.talk, (m) => [m.title, m.url]);
+    add("Product", data.products, (m) => [m.title, m.url]);
+    add("Paper", data.papers, (m) => [m.title, m.url]);
+    return out;
+  }
+
   function show(move) {
     const id = current;
     $("tabs").replaceChildren(...TABS.map(([t, label]) => h("a", { href: "#" + t, "aria-current": t === id ? "page" : null, onclick: (e) => go(e, t) }, label)));
-    document.title = (id === "today" ? "" : TABS.find(([t]) => t === id)[1] + ", ") + "Kovert Radar";
-    $("view").replaceChildren(...VIEWS[id]().flat(9).filter(Boolean));
-    if (move) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); }
+    document.title = (id === "today" ? "" : (id === "search" ? "Search" : TABS.find(([t]) => t === id)[1]) + ", ") + "Kovert Radar";
+    $("find").setAttribute("aria-current", id === "search" ? "page" : "false");
+    $("view").replaceChildren(...jumps(VIEWS[id]().flat(9).filter(Boolean)));
+    if (move) { scrollTo(0, 0); if (id !== "search") $("view").focus({ preventScroll: true }); }
   }
   function health() {
     const late = Date.now() / 1000 - data.at > 3 * 3600;
@@ -264,6 +376,7 @@
       data = d.value; brief = b.status === "fulfilled" ? b.value : null;
     }
   }
+  $("find").addEventListener("click", (e) => { if (data) go(e, "search"); });
   load().then(() => { current = fromHash(); show(); health(); for (const e of ["popstate", "hashchange"]) addEventListener(e, () => { if (fromHash() !== current) { current = fromHash(); show(true); } }); setInterval(health, 6e4); })
     .catch(() => { $("stamp").textContent = "Offline"; $("view").replaceChildren(h("p", { class: "empty" }, "The data did not load. Check your connection, then reload the page."), h("button", { type: "button", onclick: () => location.reload() }, "Reload")); });
 })();

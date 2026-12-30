@@ -45,6 +45,12 @@ def check(b):
                     p.append(f"{where}: url must be https")
             if part == "skills" and r.get("way") not in WAYS:
                 p.append(f"{where}: way must be one of {sorted(WAYS)}")
+    for part, keys in {"dates": ("date", "title", "why"), "safety": ("title", "why")}.items():
+        for i, r in enumerate(b.get(part) or []):
+            p += [f"{part}[{i}]: missing {k}" for k in keys if not isinstance(r.get(k), str) or not r[k].strip()]
+            if part == "dates" and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(r.get("date"))):
+                p.append(f"dates[{i}]: use YYYY-MM-DD")
+            _links(f"{part}[{i}]", r.get("links"), p)
     if isinstance(b.get("today"), list) and len(b["today"]) > 5:
         p.append("today: 5 items at most")
     return p
