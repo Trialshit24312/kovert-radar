@@ -1,0 +1,62 @@
+name: Radar
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: radar
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bring back saved history
+        run: |
+          mkdir -p state
+          # Exit code 2 means the branch does not exist yet. Any other failure must stop the run,
+          # or the push below would replace the history with an empty one.
+          code=0; git ls-remote --exit-code --heads origin data >/dev/null || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch --depth 1 origin data
+            git show FETCH_HEAD:state.json > state/state.json
+            python3 -m json.tool state/state.json >/dev/null
+          elif [ "$code" != 2 ]; then
+            exit "$code"
+          fi
+      - name: Test
+        if: github.event_name == 'push'
+        run: python3 -m unittest
+      - name: Collect
+        run: python3 -m radar.build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save history
+        run: |
+          cd state
+          git init -q -b data
+          git config user.name "kovert-radar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json latest.json
+          git commit -q -m "Data $(date -u +%FT%RZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+      - name: Build page
+        run: |
+          mkdir -p site/data
+          cp state/latest.json site/data/latest.json
+          python3 -m radar.brief --publish site/data/brief.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

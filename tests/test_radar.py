@@ -1,0 +1,195 @@
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from unittest import mock
+
+from radar import brief, build, net, score, sources
+
+NOW = 1798644000  # 2026-12-30
+DAY = 86400
+
+
+def repo(**kw):
+    base = {"name": "a/b", "url": "https://github.com/a/b", "about": "x", "stars": 3000, "forks": 300, "issues": 40,
+            "has_issues": True, "language": "Python", "license": "MIT", "archived": False,
+            "created": NOW - 100 * DAY, "pushed": NOW - DAY, "category": "Agents"}
+    return base | kw
+
+
+class Verdicts(unittest.TestCase):
+    def call(self, **kw):
+        return score.verdict(repo(**kw), NOW)["call"]
+
+    def test_healthy_repo_is_try_and_never_download(self):
+        self.assertEqual(self.call(), "try")
+
+    def test_wait_cases(self):
+        self.assertEqual(self.call(created=NOW - 5 * DAY), "wait")
+        self.assertEqual(self.call(license=None), "wait")
+        self.assertEqual(self.call(stars=8000, forks=100), "wait")
+        self.assertEqual(self.call(issues=0), "wait")
+
+    def test_disabled_issues_is_not_suspicious(self):
+        self.assertEqual(self.call(issues=0, has_issues=False), "try")
+
+    def test_skip_beats_wait(self):
+        self.assertEqual(self.call(archived=True, license=None), "skip")
+        self.assertEqual(self.call(pushed=NOW - 200 * DAY), "skip")
+
+
+class Growth(unittest.TestCase):
+    def test_uses_history_when_there_is_some(self):
+        g = score.growth(1700, NOW - 400 * DAY, [[NOW - 7 * DAY, 1000], [NOW - DAY, 1600]], NOW)
+        self.assertEqual(g, {"per_day": 100.0, "basis": "measured over 7d"})
+
+    def test_new_repo_uses_launch_average(self):
+        self.assertEqual(score.growth(1000, NOW - 10 * DAY, [], NOW), {"per_day": 100.0, "basis": "average since launch"})
+
+    def test_old_repo_without_history_claims_nothing(self):
+        self.assertIsNone(score.growth(90000, NOW - 900 * DAY, [[NOW - 3600, 89990]], NOW)["per_day"])
+
+    def test_repo_made_seconds_ago(self):
+        self.assertEqual(score.growth(5, NOW, [], NOW)["per_day"], 5)
+
+
+class Categories(unittest.TestCase):
+    def test_examples(self):
+        for text, want in [("RAG engine for documents", "Knowledge"), ("Text-to-speech toolkit", "Creative"),
+                           ("Skills for Claude Code", "Coding"), ("Multi agent framework", "Agents"),
+                           ("Fast LLM inference", "Models"), ("Prompt injection security scanner", "Security"), ("Stuff", "Other")]:
+            self.assertEqual(score.category("o/r", text, []), want, text)
+
+    def test_bait_is_dropped(self):
+        self.assertTrue(score.is_bait("x/chatgpt-cracked", ""))
+        self.assertTrue(score.is_bait("x/deepseek-pojia", "DeepSeek 破甲提示词"))
+        self.assertTrue(score.is_bait("x/all-uncensored-ai", ""))
+        self.assertFalse(score.is_bait("x/agent", "Finds bugs"))
+
+
+class Parsers(unittest.TestCase):
+    def test_openrouter(self):
+        doc = {"data": [
+            {"id": "a/one", "name": "One", "created": 5, "context_length": 1000, "pricing": {"prompt": "0.0000003", "completion": "0.0000012"},
+             "architecture": {"input_modalities": ["text", "image"]}},
+            {"id": "a/one:free", "pricing": {"prompt": "0", "completion": "0"}}, {"id": "~a/latest", "pricing": {"prompt": "0", "completion": "0"}},
+            {"id": "auto", "pricing": {"prompt": "-1", "completion": "-1"}}, {"id": "odd", "pricing": {}}]}
+        out = sources.parse_openrouter(doc)
+        self.assertEqual([(m["id"], m["in"], m["out"], m["sees"]) for m in out], [("a/one", 0.3, 1.2, ["image"])])
+
+    def test_hn_keeps_ai_and_drops_unsafe_links(self):
+        hit = lambda t, u, p: {"title": t, "url": u, "points": p, "num_comments": 1, "objectID": "9", "created_at_i": 1}
+        out = sources.parse_hn({"hits": [hit("New LLM beats all", "javascript:alert(1)", 50), hit("A chair I made", "https://x.y", 900),
+                                         hit("Claude does a thing", "https://ok.com/a", 80)]})
+        self.assertEqual([h["url"] for h in out], ["https://ok.com/a", "https://news.ycombinator.com/item?id=9"])
+
+    def test_rss_and_atom(self):
+        rss = b"<rss><channel><title>T</title><item><title>A &amp; B</title><link>https://a.b/1</link><pubDate>Tue, 29 Dec 2026 10:00:00 GMT</pubDate></item><item><title>No date</title><link>https://a.b/2</link></item></channel></rss>"
+        atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>C</title><link rel="self" href="https://no"/><link href="https://a.b/3"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-29T00:00:00Z</updated></entry></feed>'
+        self.assertEqual([(r["title"], r["url"]) for r in sources.parse_feed("x", rss)], [("A & B", "https://a.b/1")])
+        got = sources.parse_feed("x", atom)[0]
+        self.assertEqual((got["url"], sources.iso(got["at"])), ("https://a.b/3", "2026-12-28T00:00:00Z"))
+
+    def test_hf_license_comes_from_tags(self):
+        m = sources.parse_hf([{"id": "o/m", "tags": ["x", "license:mit"], "createdAt": "2026-11-02T04:13:51.000Z"}])[0]
+        self.assertEqual((m["license"], m["job"]), ("mit", ""))
+
+    def test_compare_needs_two_full_periods(self):
+        days = {f"2026-{m:02}-{d:02}": (2 if m == 2 else 1) for m in (1, 2) for d in range(1, 29)}
+        self.assertEqual(sources.compare(days), {"last": 56, "before": 28})
+        self.assertIsNone(sources.compare({"2026-01-01": 5}))
+
+
+class Skills(unittest.TestCase):
+    CFG = json.load(open("config.json"))["skills"]
+
+    def count(self, *posts):
+        return sources.count_skills({"children": [{"text": p} for p in posts] + [{"text": None}]}, self.CFG)
+
+    def test_words_are_matched_whole(self):
+        c = self.count("Go, Rust and C++ | storage and trusty tools", "We <b>use</b> LLMs, RAG &amp; MCP. Let's go build")
+        self.assertEqual(c["posts"], 2)
+        for k, n in {"Go": 1, "Rust": 1, "C++": 1, "RAG": 1, "MCP": 1, "LLMs": 1, "React": 0}.items():
+            self.assertEqual(c["counts"][k], n, k)
+
+    def test_small_new_thread_is_ignored(self):
+        m = lambda name, posts, n: {"month": name, "url": "u", "posts": posts, "counts": {"RAG": n}}
+        r = sources.rank_skills([m("Jan", 12, 12), m("Dec", 200, 40), m("Nov", 100, 10)])
+        self.assertEqual((r["month"], r["rows"][0]["share"], r["rows"][0]["change"]), ("Dec", 20.0, 10.0))
+
+
+class Build(unittest.TestCase):
+    def test_failed_source_keeps_last_good_data(self):
+        state = {"sources": {}}
+        build.run_source("X", lambda: [1], state, NOW)
+        got = build.run_source("X", lambda: 1 / 0, state, NOW + 3600)
+        self.assertEqual((got, state["sources"]["X"]["ok_at"]), ([1], NOW))
+        self.assertIn("ZeroDivisionError", state["sources"]["X"]["error"])
+
+    def test_slow_sources_wait_but_retry_after_failure(self):
+        state, calls = {"sources": {}}, []
+        fn = lambda: calls.append(1) or [1]
+        build.run_source("X", fn, state, NOW, 20 * 3600)
+        build.run_source("X", fn, state, NOW + 3600, 20 * 3600)
+        self.assertEqual(len(calls), 1)
+        state["sources"]["X"]["error"] = "broke"
+        build.run_source("X", fn, state, NOW + 3600, 20 * 3600)
+        self.assertEqual(len(calls), 2)
+
+    def test_price_change_is_logged_once(self):
+        state, m = {}, {"id": "a", "name": "A", "url": "u", "in": 1.0, "out": 2.0}
+        build.price_moves(state, [m], NOW)
+        cut = m | {"in": 0.5}
+        self.assertEqual(len(build.price_moves(state, [cut], NOW + 1)), 1)
+        self.assertEqual(len(build.price_moves(state, [cut], NOW + 2)), 1)
+
+    def test_one_star_point_per_day(self):
+        h = {}
+        for hours in (0, 1, 21, 22):
+            build.remember_stars(h, [repo()], NOW + hours * 3600)
+        self.assertEqual(len(h["a/b"]), 2)
+
+    def test_everything_down_on_first_run_still_builds(self):
+        with mock.patch.object(net, "get", side_effect=OSError("down")), mock.patch("time.sleep"):
+            out = build.build(json.load(open("config.json")), {}, NOW)
+        self.assertTrue(all(s["error"] for s in out["sources"]))
+        json.dumps(out)
+
+
+class Brief(unittest.TestCase):
+    GOOD = "brief/archive/2026-12-30.json"
+
+    def test_good_brief_passes(self):
+        self.assertEqual(brief.load(self.GOOD)[1], [])
+
+    def test_broken_brief_falls_back_to_the_archive(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.mkdir(d + "/archive")
+            shutil.copy(self.GOOD, d + "/archive/2026-12-30.json")
+            with open(d + "/latest.json", "w") as f:
+                f.write("{broken")
+            found, problems = brief.best(d)
+        self.assertEqual(found["date"], "2026-12-30")
+        self.assertTrue(problems)
+
+    def test_problems_are_named(self):
+        b = json.load(open(self.GOOD))
+        b["picks"][0]["verdict"] = "buy"
+        b["today"][0]["links"] = [{"label": "x", "url": "javascript:1"}]
+        text = " ".join(brief.check(b))
+        self.assertIn("verdict", text)
+        self.assertIn("https", text)
+
+    def test_missing_file(self):
+        self.assertIsNone(brief.load("nope.json")[0])
+
+
+class Net(unittest.TestCase):
+    def test_only_https(self):
+        with self.assertRaises(ValueError):
+            net.get("http://example.com")
+
+
+if __name__ == "__main__":
+    unittest.main()
