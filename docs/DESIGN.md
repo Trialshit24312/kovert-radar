@@ -4,7 +4,9 @@
 
 **Does**
 - Collects hourly on GitHub Actions: GitHub, Hugging Face, OpenRouter, Hacker News, AI news feeds, npm/PyPI downloads, monthly hiring threads.
-- Publishes a phone-first site on GitHub Pages: Today, Get, Repos, Meta, Skills, Market.
+- Also tracks Arena leaderboards, OpenRouter usage, free and retiring models, Hugging Face apps, the MCP registry, Show HN, Product Hunt, GitHub security advisories, company status feeds, and pay and competition from hiring threads.
+- Skips any source that asks bots to stay out.
+- Publishes a phone-first site on GitHub Pages: Today, Get, Repos, Meta, Skills, Market, Safety, plus a search across everything.
 - Gets a daily brief written by Claude (`brief/latest.json`): the calls that need judgment, each with links.
 
 **Does not**

@@ -146,6 +146,10 @@ class NewSources(unittest.TestCase):
         out = sources.parse_arena({"rows": [row("A", "Proprietary"), row("A", "Proprietary"), row("B", "MIT")]})
         self.assertEqual([(r["name"], r["score"], r["open"]) for r in out], [("A", 1501, False), ("B", 1501, True)])
 
+    def test_agent_board_has_cost(self):
+        out = sources.parse_arena({"rows": [{"row": {"model_name": "A", "license": "MIT", "score": 0.2744, "session_count": 12.0, "cost_per_task_p50": 9.1}}]})
+        self.assertEqual((out[0]["score"], out[0]["votes"], out[0]["cost"]), (27.4, 12, 9.1))
+
     def test_face_swap_apps_are_dropped(self):
         out = sources.parse_spaces([{"id": "x/bfs-best-face-swap", "cardData": {}}, {"id": "x/ok", "cardData": {"title": "Fine", "short_description": "d"}}, {"id": "x/plain"}])
         self.assertEqual([s["name"] for s in out], ["Fine", "plain"])
@@ -191,6 +195,14 @@ class Build(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         state["sources"]["X"]["error"] = "broke"
         build.run_source("X", fn, state, NOW + 3600, 20 * 3600)
+        self.assertEqual(len(calls), 2)
+
+    def test_new_version_of_a_source_refreshes_early(self):
+        state, calls = {"sources": {}}, []
+        fn = lambda: calls.append(1) or [1]
+        build.run_source("X", fn, state, NOW, 20 * 3600)
+        build.run_source("X", fn, state, NOW + 60, 20 * 3600, 2)
+        build.run_source("X", fn, state, NOW + 120, 20 * 3600, 2)
         self.assertEqual(len(calls), 2)
 
     def test_price_change_is_logged_once(self):

@@ -4,7 +4,7 @@ Keeps up with AI so you don't have to: new repos, models, prices, skills and wha
 
 **Site:** https://trialshit24312.github.io/kovert-radar/
 
-- **Every hour**, GitHub Actions collects from GitHub, Hugging Face, OpenRouter, Hacker News, AI news feeds, npm, PyPI and monthly hiring threads. GitHub's free timer can run late, so the page shows when it last updated.
+- **Every hour**, GitHub Actions collects from GitHub, Hugging Face, OpenRouter, Arena, Hacker News, Product Hunt, the MCP registry, security advisories, status pages, over 20 news feeds, npm, PyPI and monthly hiring threads. GitHub's free timer can run late, so the page shows when it last updated.
 - **Every day**, Claude reads the data and the news, then writes the brief: what matters, what to download, what wins for each job and what to learn.
 
 It recommends. It never installs anything.

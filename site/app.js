@@ -130,8 +130,10 @@
   }
   function coming() {
     const today = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    const leaving = {};
+    (data.models.retiring || []).forEach((m) => (leaving[new Date(m.on * 1000).toISOString().slice(0, 10)] ||= []).push(m));
     const rows = [...((brief && brief.dates) || []).filter((d) => d.date >= today),
-      ...(data.models.retiring || []).slice(0, 12).map((m) => ({ date: new Date(m.on * 1000).toISOString().slice(0, 10), title: `${m.name} shuts down`, why: "It leaves OpenRouter on this date. Move anything that uses it.", links: [{ label: "Model page", url: m.url }] }))]
+      ...Object.entries(leaving).map(([date, ms]) => ({ date, title: ms.length === 1 ? "Model leaving OpenRouter" : `${ms.length} models leaving OpenRouter`, why: "Switch before this date if you use:", links: ms.map((m) => ({ label: m.name, url: m.url })) }))]
       .sort((a, b) => a.date.localeCompare(b.date));
     return rows.length ? section("Coming up", "Price changes, shutdowns and launches with a date.", more(rows, (d) => h("li", { class: "dated" }, h("span", { class: "num" }, calendar(d.date)), h("div", {}, h("h3", {}, d.title), h("p", {}, d.why), links(d.links))), 4)) : null;
   }
@@ -140,15 +142,28 @@
     if (!list("arena").length) return null;
     const out = h("div", { "aria-live": "polite" }), box = h("div", { class: "chips" });
     const draw = (b) => out.replaceChildren(
-      h("table", { class: "table rank" }, h("thead", {}, h("tr", {}, h("th", {}, "Model"), h("th", {}, "Score"), h("th", {}, "Votes"))),
-        h("tbody", {}, b.top.map((m, i) => h("tr", {}, h("td", {}, h("span", { class: "place" }, i + 1), h("span", {}, m.name, m.open && h("span", { class: "sub" }, " open"))), h("td", { class: "num" }, m.score), h("td", { class: "num" }, compact(m.votes)))))),
+      h("table", { class: "table rank" }, h("thead", {}, h("tr", {}, h("th", {}, "Model"), h("th", {}, "Score"), h("th", {}, b.top[0].cost ? "Cost per task" : "Votes"))),
+        h("tbody", {}, b.top.map((m, i) => h("tr", {}, h("td", {}, h("div", { class: "ranking" }, h("span", { class: "place" }, i + 1), h("span", {}, m.name, m.open && h("span", { class: "sub" }, " open")))), h("td", { class: "num" }, m.score), h("td", { class: "num" }, b.top[0].cost ? (m.cost ? money(m.cost) : "") : compact(m.votes)))))),
       b.best_open && b.best_open.place > b.top.length ? h("p", { class: "sub" }, `Best open model: ${b.best_open.name}, number ${b.best_open.place} with ${b.best_open.score}.`) : "",
-      h("p", { class: "sub" }, `Votes counted to ${calendar(b.date)}.`));
+      h("p", { class: "sub" }, b.top[0].cost ? `Scored on real work sessions up to ${calendar(b.date)}. Higher is better.` : `Votes counted to ${calendar(b.date)}.`));
     data.arena.forEach((b, i) => box.append(h("button", { type: "button", "aria-pressed": String(i === 0), onclick: (e) => { box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === e.currentTarget))); draw(b); } }, b.label)));
     draw(data.arena[0]);
     return section("Leaderboards", null, h("p", { class: "sub" }, "People vote on two answers without knowing which model wrote them. Data from ", link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena"), ", CC BY 4.0."), box, out);
   }
 
+  // One row per package, worst first, with the version that fixes everything.
+  const RANK = ["critical", "high", "medium", "low", "unknown"];
+  const newer = (a, b) => { const x = a.split(/\D+/).map(Number), y = b.split(/\D+/).map(Number); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+  function holes(rows) {
+    const by = {};
+    rows.forEach((a) => (by[a.package.toLowerCase()] ||= []).push(a));
+    return Object.values(by).map((all) => ({ name: all[0].package, all, worst: RANK.find((x) => all.some((a) => a.severity === x)) || "unknown", at: Math.max(...all.map((a) => a.at)),
+      fix: all.map((a) => a.fixed).filter(Boolean).reduce((m, v) => (!m || newer(v, m) ? v : m), ""), open: all.filter((a) => !a.fixed).length }))
+      .sort((a, b) => RANK.indexOf(a.worst) - RANK.indexOf(b.worst) || b.at - a.at);
+  }
+  const hole = (p) => h("li", {}, h("div", { class: "head" }, h("h3", {}, p.name), h("span", { class: `sev ${p.worst}` }, p.worst)),
+    h("p", {}, `${p.fix ? `Update to ${p.fix} or newer.` : ""}${p.open ? ` ${p.open} ${p.open === 1 ? "has" : "have"} no fix yet.` : ""}`.trim()),
+    h("details", { class: "holes" }, h("summary", {}, `${p.all.length} ${p.all.length === 1 ? "hole" : "holes"}, newest ${day(p.at)}`), h("ul", { class: "flags" }, p.all.map((a) => h("li", {}, link(a.url, a.title), ` (${a.severity})`)))));
   function pay(s) {
     const rows = s.rows.filter((r) => r.pay).sort((a, b) => b.pay - a.pay), max = Math.max(...rows.map((r) => r.pay));
     return h("table", { class: "bars" }, h("thead", {}, h("tr", {}, h("th", {}, "Skill"), h("th", {}, "Middle salary"), h("th", { class: "num" }, "US$"))),
@@ -278,7 +293,7 @@
       ];
     },
     safety() {
-      const A = list("advisories"), rank = ["critical", "high", "medium", "low", "unknown"], S = list("status");
+      const A = list("advisories"), S = list("status");
       return [
         h("h1", {}, "What could bite you"),
         h("p", { class: "sub" }, "Outages, security holes in AI tools, and attacks aimed at people who use them."),
@@ -286,9 +301,7 @@
         S.length ? section("Is it down?", "Read from each company's own status feed.", h("table", { class: "table" },
           h("thead", {}, h("tr", {}, h("th", {}, "Service"), h("th", {}, "Now"), h("th", {}, "Problems this week"))),
           h("tbody", {}, S.map((x) => h("tr", {}, h("td", {}, link(x.page, x.name), x.down.map((d) => h("div", { class: "sub" }, d.title))), h("td", {}, x.down.length ? h("strong", {}, "Trouble") : "Fine"), h("td", { class: "num" }, x.week)))))) : null,
-        A.length ? section("Security holes in AI tools", "From GitHub's reviewed advisories, last 60 days. If you use one of these, update to the fixed version.", more([...A].sort((a, b) => (b.at > data.at - 14 * 86400) - (a.at > data.at - 14 * 86400) || rank.indexOf(a.severity) - rank.indexOf(b.severity) || b.at - a.at), (a) =>
-          h("li", {}, h("div", { class: "head" }, h("h3", {}, link(a.url, a.title)), h("span", { class: `sev ${rank.includes(a.severity) ? a.severity : "unknown"}` }, a.severity)),
-            h("p", { class: "sub" }, `${a.package}, ${day(a.at)}. ${a.fixed ? `Fixed in ${a.fixed}` : "No fix yet"}.`)), 10)) : null,
+        A.length ? section("Security holes in AI tools", "From GitHub's reviewed advisories, last 60 days. If you use one of these, update to the fixed version.", more(holes(A), hole, 12)) : null,
         list("safety_news").length ? section("Security news about AI", null, more(data.safety_news, (n) => row(n.title, n.url, `${n.from}, ${ago(n.at)}`), 8)) : null,
       ];
     },

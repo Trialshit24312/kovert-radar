@@ -12,7 +12,7 @@ CATEGORIES = [
     ("Agents", r"agent|\bmcp\b|autonom|workflow|automation|browser.use|orchestrat"),
     ("Models", r"\bllms?\b|inference|local.?ai|gguf|quantiz|fine.?tun|training|transformer|\bgpt|language.model|\bmodels?\b"),
 ]
-BAIT = re.compile(r"\b(crack(?:ed)?|keygen|activator|aimbot|free.?download|unlocked.?premium|account.?generator|wallet.?(?:drainer|finder)|airdrop|jailbreaks?|uncensored|undetect(?:ed|able)|anti.?detect\w*|face.?swap|deepfake|nsfw|nudify|undress|heretic|abliterat\w*|obliterat\w*)\b|破甲|反检测", re.I)
+BAIT = re.compile(r"\b(crack(?:ed)?|keygen|activator|aimbot|free.?download|unlocked.?premium|account.?generator|wallet.?(?:drainer|finder)|airdrop|jailbreaks?|uncensored|undetect(?:ed|able)|anti.?detect\w*|face.?swap|deepfake|nsfw|nudify|swap.a.person|undress|heretic|abliterat\w*|obliterat\w*)\b|破甲|反检测", re.I)
 
 
 def category(name, description, topics):

@@ -191,10 +191,6 @@
    "url": "https://the-decoder.com/feed/"
   },
   {
-   "name": "VentureBeat AI",
-   "url": "https://venturebeat.com/category/ai/feed/"
-  },
-  {
    "name": "MIT Technology Review AI",
    "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
   },
@@ -219,10 +215,6 @@
   {
    "name": "Latent Space",
    "url": "https://www.latent.space/feed"
-  },
-  {
-   "name": "Import AI",
-   "url": "https://importai.substack.com/feed"
   },
   {
    "name": "Ahead of AI",

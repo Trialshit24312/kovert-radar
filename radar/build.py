@@ -24,14 +24,14 @@ def write(path, value):
     os.replace(path + ".tmp", path)
 
 
-def run_source(name, fn, state, now, every=0):
+def run_source(name, fn, state, now, every=0, version=1):
     """Fetch one source. On failure the last good data stays and the error is recorded."""
     slot = state["sources"].setdefault(name, {"data": None, "ok_at": 0, "error": None})
-    if slot["data"] is not None and not slot["error"] and now - slot["ok_at"] < every:
+    if slot["data"] is not None and not slot["error"] and slot.get("version", 1) == version and now - slot["ok_at"] < every:
         return slot["data"]
     try:
         slot["data"] = fn()
-        slot["ok_at"], slot["error"] = now, None
+        slot["ok_at"], slot["error"], slot["version"] = now, None, version
         print(f"ok    {name}")
     except Exception as e:
         slot["error"] = f"{type(e).__name__}: {e}"[:200]
@@ -93,7 +93,7 @@ def build(cfg, state, now):
     moves = price_moves(state, models, now)
     trending = run_source("Trending models", lambda: sources.fetch_hf(cfg, now), state, now) or []
     used = run_source("Most used models", lambda: sources.fetch_most_used(cfg, now), state, now) or []
-    arena = run_source("Arena leaderboards", lambda: sources.fetch_arena(cfg, now), state, now, 5 * HOUR) or []
+    arena = run_source("Arena leaderboards", lambda: sources.fetch_arena(cfg, now), state, now, 5 * HOUR, 2) or []
     spaces = run_source("Apps to try", lambda: sources.fetch_spaces(cfg, now), state, now, 3 * HOUR) or []
     mcp = run_source("MCP servers", lambda: sources.fetch_mcp(cfg, now), state, now, 5 * HOUR) or []
     show = run_source("New projects", lambda: sources.fetch_show(cfg, now), state, now) or []
@@ -103,7 +103,7 @@ def build(cfg, state, now):
     hn = run_source("Hacker News", lambda: sources.fetch_hn(cfg, now), state, now) or []
     news = run_source("News", lambda: sources.fetch_news(cfg, now), state, now) or []
     packages = run_source("Downloads", lambda: sources.fetch_packages(cfg, now), state, now, 20 * HOUR) or []
-    hiring = run_source("Hiring posts", skills, state, now, 20 * HOUR)
+    hiring = run_source("Hiring posts", skills, state, now, 20 * HOUR, 2)
 
     return {
         "at": int(now),

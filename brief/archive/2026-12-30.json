@@ -13,6 +13,20 @@
       ]
     },
     {
+      "title": "Hackers stole the code of two Gemini 4 models",
+      "why": "Google says someone broke into a test environment on December 24 and 25 and copied code for Gemini 4 Hydrogen and Carbon. It found no sign that user data was touched, so there is nothing you need to do.",
+      "links": [
+        {
+          "label": "NBC News",
+          "url": "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960"
+        },
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ]
+    },
+    {
       "title": "Update Claude Desktop: it had a hidden device check",
       "why": "From December 15 to 27 the app collected hardware, antivirus, VPN and remote access details from under 10% of personal accounts. Anthropic calls it a fraud test, has switched it off and says it is deleting the data. Updating the app removes the code.",
       "links": [
@@ -27,12 +41,12 @@
       ]
     },
     {
-      "title": "Used Mistral Vibe in early November? Change your keys",
-      "why": "Someone got into a limited number of Vibe sandboxes made on November 3 and 4. Mistral cannot say exactly what was copied, so replace any key or password that was stored there.",
+      "title": "Using ByteDance's UI-TARS? Hackers are attacking it now",
+      "why": "Its MCP servers let anyone who can reach them run commands when they are in HTTP mode, and the npm version has no fix. Switch to stdio mode or remove them, then change any keys on that machine.",
       "links": [
         {
           "label": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
         }
       ]
     },
@@ -43,20 +57,6 @@
         {
           "label": "The Decoder",
           "url": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/"
-        }
-      ]
-    },
-    {
-      "title": "Codex can now work on one job for hours",
-      "why": "GPT-6.3 Astra added a Persistent mode on December 11 that can run for more than a day. One review found no spending limit per run, so set your own before you try it with an API key.",
-      "links": [
-        {
-          "label": "The New Stack",
-          "url": "https://thenewstack.io/openai-gpt-6-3-astra"
-        },
-        {
-          "label": "Cost warning",
-          "url": "https://www.beri.net/article/openai-gpt-6-3-astra-8-40-pricing-persistent-mode-native-audio-video-1m-context-272k-price-tier-vals-artificial-analysis-migration-checklist"
         }
       ]
     }
@@ -225,11 +225,11 @@
       "pick": "GPT-6.3 Astra",
       "runner": "Claude Opus 5.6",
       "replaced": "Claude Fable 5.2 and Opus 5.5",
-      "why": "People comparing results side by side prefer it clearly: 1938 against 1853 on LMArena WebDev.",
+      "why": "Still first on Arena's website board, but Opus 5.6 has nearly caught up: 1933 against 1914 on December 29.",
       "links": [
         {
-          "label": "Leaderboards",
-          "url": "https://ai.vi.ki/ai-leaderboards"
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
         }
       ]
     },
@@ -238,7 +238,7 @@
       "pick": "GPT-6.3 Astra",
       "runner": "Gemini 4 Carbon",
       "replaced": "Gemini 4 Carbon",
-      "why": "First on LMArena Text at 1552 against 1529. A different test, the Artificial Analysis index, puts Claude Opus 5.6 first at 65 against 61.",
+      "why": "First on Arena's chat board at 1551 against 1531 on December 28. A different test, the Artificial Analysis index, puts Claude Opus 5.6 first at 65 against 61.",
       "links": [
         {
           "label": "Leaderboards",
@@ -286,6 +286,30 @@
         {
           "label": "daily.dev guide",
           "url": "https://daily.dev/blog/best-local-llm-models-run/"
+        }
+      ]
+    },
+    {
+      "job": "Making images",
+      "pick": "GPT-Image-2.5 Sunburst",
+      "runner": "GPT-Image-2.6 Sunburst",
+      "why": "First on Arena for both making and editing images. The newer 2.6 is just behind it.",
+      "links": [
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ]
+    },
+    {
+      "job": "Making video",
+      "pick": "Muse Video 2",
+      "runner": "Dreamina Seedance 2.6",
+      "why": "Leads Arena's text to video board at 1612 against 1583.",
+      "links": [
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
         }
       ]
     }
@@ -390,6 +414,69 @@
         {
           "label": "Cloudspress",
           "url": "https://www.cloudspress.com/ai/funding/"
+        }
+      ]
+    }
+  ],
+  "safety": [
+    {
+      "title": "Using ByteDance's UI-TARS? Hackers are attacking it now",
+      "why": "Its MCP servers let anyone who can reach them run commands when they are in HTTP mode, and the npm version has no fix. Switch to stdio mode or remove them, then change any keys on that machine.",
+      "links": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+        }
+      ]
+    },
+    {
+      "title": "Update Claude Desktop: it had a hidden device check",
+      "why": "From December 15 to 27 the app collected hardware, antivirus, VPN and remote access details from under 10% of personal accounts. Anthropic calls it a fraud test, has switched it off and says it is deleting the data. Updating the app removes the code.",
+      "links": [
+        {
+          "label": "Anthropic",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        }
+      ]
+    },
+    {
+      "title": "Used Mistral Vibe in early November? Change your keys",
+      "why": "Someone got into a limited number of Vibe sandboxes made on November 3 and 4. Mistral cannot say exactly what was copied, so replace any key or password that was stored there.",
+      "links": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        }
+      ]
+    },
+    {
+      "title": "Hackers stole the code of two Gemini 4 models",
+      "why": "Google says someone broke into a test environment on December 24 and 25 and copied code for Gemini 4 Hydrogen and Carbon. It found no sign that user data was touched, so there is nothing you need to do.",
+      "links": [
+        {
+          "label": "NBC News",
+          "url": "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960"
+        },
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ]
+    }
+  ],
+  "dates": [
+    {
+      "date": "2027-01-01",
+      "title": "Gemini 3.8 Flash doubles in price",
+      "why": "To $1.50 in and $7.50 out per million tokens, the same as Gemini Helium.",
+      "links": [
+        {
+          "label": "Google pricing",
+          "url": "https://aistudio.google.com/docs/pricing"
         }
       ]
     }

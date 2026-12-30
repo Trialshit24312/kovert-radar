@@ -163,8 +163,10 @@ def parse_arena(doc):
         if r["model_name"] in seen:
             continue
         seen.add(r["model_name"])
-        out.append({"name": r["model_name"], "maker": r.get("organization") or "", "score": round(r["rating"]),
-                    "votes": int(r.get("vote_count") or 0), "open": "propriet" not in (r.get("license") or "proprietary").lower(),
+        agent = "rating" not in r  # the agent board counts work sessions and has a cost
+        out.append({"name": r["model_name"], "maker": r.get("organization") or "",
+                    "score": round(100 * r["score"], 1) if agent else round(r["rating"]),
+                    "votes": int((r.get("session_count") if agent else r.get("vote_count")) or 0), "cost": r.get("cost_per_task_p50"), "open": "propriet" not in (r.get("license") or "proprietary").lower(),
                     "date": r.get("leaderboard_publish_date")})
     return out
 
@@ -173,7 +175,7 @@ def fetch_arena(cfg, now):
     out, last_error = [], None
     for board, label in cfg["arena_boards"]:
         q = urllib.parse.urlencode({"dataset": "lmarena-ai/leaderboard-dataset", "config": board, "split": "latest",
-                                    "where": "\"category\"='overall'", "orderby": '"rating" DESC', "offset": 0, "length": 60})
+                                    "where": "\"category\"='overall'", "orderby": '"score" DESC' if board == "agent" else '"rating" DESC', "offset": 0, "length": 60})
         try:
             rows = parse_arena(net.get_json("https://datasets-server.huggingface.co/filter?" + q))
             if not rows:

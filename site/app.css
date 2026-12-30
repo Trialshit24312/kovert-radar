@@ -109,7 +109,8 @@ h2{scroll-margin-top:1rem}
 .ranked{padding-left:1.6rem;margin:.6rem 0 0}
 .ranked li{padding:.4rem 0 .4rem .3rem}
 .ranked li::marker{color:var(--ink2);font-variant-numeric:tabular-nums}
-.rank td:first-child{display:flex;gap:.7rem}
+.ranking{display:flex;gap:.7rem}
+.holes summary{cursor:pointer;padding-block:.4rem;color:var(--ink2);font-size:.92rem}
 .place{min-width:1.3rem;color:var(--ink2);font-variant-numeric:tabular-nums}
 .sev{flex:none;font-size:.86rem;font-weight:680;text-transform:capitalize;padding:.12rem .5rem;border-radius:3px;border:1.5px solid var(--ink2)}
 .sev.critical{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
