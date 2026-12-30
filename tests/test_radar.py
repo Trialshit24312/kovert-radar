@@ -126,11 +126,11 @@ class Pay(unittest.TestCase):
                            ("$90 - $120 per hour", None), ("no pay listed", None), ("ARR $25k", None)]:
             self.assertEqual(sources.yearly_pay(text), want, text)
 
-    def test_pay_needs_ten_posts_and_supply_is_a_share(self):
+    def test_pay_needs_fifteen_posts_and_supply_is_a_share(self):
         def m(n): return {"month": "Dec", "url": "u", "posts": 200, "counts": {"RAG": 40}, "pay": {"RAG": [150] * n}, "all_pay": [150] * n}
         seekers = [{"month": "Dec", "url": "s", "posts": 100, "counts": {"RAG": 5}}]
-        self.assertIsNone(sources.rank_skills([m(9)])["rows"][0]["pay"])
-        row = sources.rank_skills([m(10)], seekers)["rows"][0]
+        self.assertIsNone(sources.rank_skills([m(14)])["rows"][0]["pay"])
+        row = sources.rank_skills([m(15)], seekers)["rows"][0]
         self.assertEqual((row["pay"], row["have"]), (150, 5.0))
 
 

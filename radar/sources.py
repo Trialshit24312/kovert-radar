@@ -509,7 +509,7 @@ def rank_skills(months, seekers=None):
         have = 100 * supply["counts"].get(k, 0) / supply["posts"] if supply else None
         rows.append({"name": k, "share": round(share, 1), "usual": None if usual is None else round(usual, 1),
                      "change": None if usual is None else round(share - usual, 1), "posts": n,
-                     "pay": middle(pay) if len(pay) >= 10 else None, "pay_posts": len(pay),
+                     "pay": middle(pay) if len(pay) >= 15 else None, "pay_posts": len(pay),
                      "have": None if have is None else round(have, 1)})
     everyone = [p for m in full[:4] for p in m.get("all_pay", [])]
     return {"month": now["month"], "url": now["url"], "posts": now["posts"], "compared": len(past),

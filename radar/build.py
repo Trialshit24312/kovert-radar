@@ -103,7 +103,7 @@ def build(cfg, state, now):
     hn = run_source("Hacker News", lambda: sources.fetch_hn(cfg, now), state, now) or []
     news = run_source("News", lambda: sources.fetch_news(cfg, now), state, now) or []
     packages = run_source("Downloads", lambda: sources.fetch_packages(cfg, now), state, now, 20 * HOUR) or []
-    hiring = run_source("Hiring posts", skills, state, now, 20 * HOUR, 2)
+    hiring = run_source("Hiring posts", skills, state, now, 20 * HOUR, 3)
 
     return {
         "at": int(now),

@@ -269,9 +269,9 @@
               h("td", { class: "num" }, `${r.share}%`), h("td", { class: "num sub" }, r.change == null ? "" : `${r.change > 0 ? "+" : ""}${r.change}`))))),
           h("p", { class: "sub" }, "Change is in percentage points. This is one job board that leans toward startups."),
         ] : waiting("Hiring numbers")),
-        s && s.pay ? section("What it pays", `Middle yearly salary in posts that name a skill, from ${s.pay_posts} posts with pay listed over ${s.pay_months} months. All posts together: $${s.pay}K.`, pay(s)) : null,
+        s && s.pay ? section("What it pays", `Middle yearly salary in posts that name a skill, from ${s.pay_posts} posts with pay listed over ${s.pay_months} months. All posts together: $${s.pay}K. These are small samples from mostly US startups, so gaps under $10K mean little.`, pay(s)) : null,
         s && s.seekers ? section("Where there is less competition", null,
-          h("p", { class: "sub" }, `Employers asking for a skill against people offering it, from ${s.seekers.posts} posts in `, link(s.seekers.url, `Who wants to be hired, ${s.seekers.month}`), ". Higher means fewer people per job."), rare(s)) : null,
+          h("p", { class: "sub" }, `Employers asking for a skill against people offering it, from ${s.seekers.posts} posts in `, link(s.seekers.url, `Who wants to be hired, ${s.seekers.month}`), ". Job seekers list more skills than job ads do, so compare the rows with each other. A higher ratio means less competition."), rare(s)) : null,
       ];
     },
     market() {
