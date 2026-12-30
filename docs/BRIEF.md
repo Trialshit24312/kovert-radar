@@ -8,8 +8,9 @@ You write `brief/latest.json`. The page shows it as is.
 3. **Research.** Use web search for the last 24 hours of AI news, model launches, price changes, security incidents and leaderboards. Open the primary source for anything you put in `today`. At most 25 web calls.
 4. **Check picks.** For each repo you call `download` or `try`, read its README and look at its license, age, last update, forks and open issues. For npm or PyPI packages, confirm the package points back to that repo. Say what you did in `checked`. Do not run or install anything.
 5. **Write the brief**, copy it to `brief/archive/YYYY-MM-DD.json`, and run `python3 -m radar.brief`. It must say "Brief is good."
-6. **Commit and push to main**: only the two brief files, message `Brief YYYY-MM-DD`.
-7. **Message the owner:** the headline, up to three things to act on, and any new `download` pick. Under 80 words.
+6. **Update the playbook** by following [`PLAYBOOK.md`](PLAYBOOK.md).
+7. **Commit and push to main**: only the two brief files and changed files in `playbook/` (never `locks.json`), message `Brief YYYY-MM-DD`.
+8. **Message the owner:** the headline, up to three things to act on, and any new `download` pick. Under 80 words.
 
 ## What goes where
 

@@ -184,6 +184,7 @@
         brief ? h("p", { class: "sub" }, `Claude's brief for ${new Date(brief.date + "T12:00").toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric" })}`) : null,
         brief ? h("ul", { class: "list" }, brief.today.map(story)) : waiting("The daily brief"),
         coming(),
+        h("p", { class: "door" }, h("a", { href: "#playbook", onclick: (e) => go(e, "playbook") }, "Open the playbook"), " to see how Claude does each kind of task with today's best tools."),
         section("On the radar", "Tap a mark. The closer to the center, the more ready it is to install.", scope()),
         talk.length ? section("What people are talking about", "Top AI posts on Hacker News in the last two days.", more(talk, (t) => h("li", {}, h("h3", {}, link(t.url, t.title)),
           h("p", { class: "links" }, h("span", { class: "sub" }, `${t.points} points`), link(t.talk, `${t.comments} comments`))), 6)) : null,
@@ -305,6 +306,21 @@
         list("safety_news").length ? section("Security news about AI", null, more(data.safety_news, (n) => row(n.title, n.url, `${n.from}, ${ago(n.at)}`), 8)) : null,
       ];
     },
+    playbook() {
+      const out = h("div", { class: "note", "aria-live": "polite" });
+      const names = ["index", "coding", "websites", "games", "research", "writing", "data", "images", "video-audio", "security", "automation", "computer", "downloads", "claude-setup", "changelog"];
+      const box = h("div", { class: "chips" }, names.map((n) => h("button", { type: "button", "data-note": n, "aria-pressed": "false", onclick: () => open(n) }, n === "index" ? "Start" : n === "changelog" ? "What changed" : (n[0].toUpperCase() + n.slice(1)).replace("-", " "))));
+      async function open(n) {
+        box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.note === n)));
+        try {
+          const r = await fetch(`data/pack/${n}.md?t=${Math.floor(Date.now() / 6e4)}`);
+          if (!r.ok) throw new Error(n);
+          out.replaceChildren(...markdown(await r.text(), open));
+        } catch { out.replaceChildren(h("p", { class: "empty" }, "This note did not load. Check your connection and tap it again.")); }
+      }
+      open("index");
+      return [h("h1", {}, "The playbook"), h("p", { class: "sub" }, "How Claude should do each kind of task, with today's best tools. It refreshes every hour. The notes also open in Obsidian: ", link("https://github.com/Trialshit24312/kovert-radar/tree/main/playbook", "get the folder"), "."), box, out];
+    },
     search() {
       const all = index(), out = h("div", { "aria-live": "polite" });
       const draw = (text) => {
@@ -366,10 +382,32 @@
     return out;
   }
 
+  // Shows the playbook notes. Reads a small part of Markdown and builds text nodes only.
+  function markdown(text, open) {
+    const inline = (t) => t.split(/(\*\*[^*]+\*\*|\[\[[\w-]+\]\]|\[[^\]]+\]\(https:\/\/[^\s)]+\)|`[^`]+`)/).map((x) => {
+      let m;
+      if ((m = x.match(/^\*\*(.+)\*\*$/))) return h("strong", {}, m[1]);
+      if ((m = x.match(/^\[\[([\w-]+)\]\]$/))) return h("a", { href: "#playbook", onclick: (e) => { e.preventDefault(); open(m[1]); } }, m[1]);
+      if ((m = x.match(/^\[(.+)\]\((https:.+)\)$/))) return link(m[2], m[1]);
+      if ((m = x.match(/^`(.+)`$/))) return h("code", {}, m[1]);
+      return x;
+    });
+    const out = [];
+    let box = null;
+    for (const line of text.split("\n")) {
+      const item = line.match(/^(?:- |(\d+)\. )(.+)/), head = line.match(/^(#{1,3}) (.+)/);
+      if (item) { const tag = item[1] ? "ol" : "ul"; if (!box || box.localName !== tag) out.push(box = h(tag, {})); box.append(h("li", {}, inline(item[2]))); continue; }
+      if (!line.trim()) continue;
+      box = null;
+      if (head) out.push(h(head[1].length === 1 ? "h2" : "h3", {}, head[2]));
+      else if (line !== "---") out.push(h("p", {}, inline(line)));
+    }
+    return out;
+  }
   function show(move) {
     const id = current;
     $("tabs").replaceChildren(...TABS.map(([t, label]) => h("a", { href: "#" + t, "aria-current": t === id ? "page" : null, onclick: (e) => go(e, t) }, label)));
-    document.title = (id === "today" ? "" : (id === "search" ? "Search" : TABS.find(([t]) => t === id)[1]) + ", ") + "Kovert Radar";
+    document.title = (id === "today" ? "" : ({ search: "Search", playbook: "Playbook" }[id] || TABS.find(([t]) => t === id)[1]) + ", ") + "Kovert Radar";
     $("find").setAttribute("aria-current", id === "search" ? "page" : "false");
     $("view").replaceChildren(...jumps(VIEWS[id]().flat(9).filter(Boolean)));
     if (move) { scrollTo(0, 0); if (id !== "search") $("view").focus({ preventScroll: true }); }

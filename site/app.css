@@ -115,3 +115,6 @@ h2{scroll-margin-top:1rem}
 .sev{flex:none;font-size:.86rem;font-weight:680;text-transform:capitalize;padding:.12rem .5rem;border-radius:3px;border:1.5px solid var(--ink2)}
 .sev.critical{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
 .sev.high{border-color:var(--mark)}
+.door{background:var(--deep);border-radius:4px;padding:.8rem .95rem;margin-top:2rem}
+.note h2{margin-top:1.6rem}.note h3{margin-top:1.4rem}
+.note ul,.note ol{padding-left:1.25rem;margin:.5rem 0}.note li{padding:.22rem 0;max-width:62ch;overflow-wrap:anywhere}

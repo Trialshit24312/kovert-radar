@@ -31,6 +31,7 @@ jobs:
             git fetch --depth 1 origin data
             git show FETCH_HEAD:state.json > state/state.json
             python3 -m json.tool state/state.json >/dev/null
+            git archive FETCH_HEAD playbook 2>/dev/null | tar -x -C state || echo "No saved playbook yet"
           elif [ "$code" != 2 ]; then
             exit "$code"
           fi
@@ -41,6 +42,8 @@ jobs:
         run: python3 -m radar.build
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Playbook
+        run: python3 -m radar.playbook --publish state
       - name: Save history
         run: |
           cd state
@@ -48,12 +51,14 @@ jobs:
           git config user.name "kovert-radar"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state.json latest.json
+          for d in playbook pack; do if [ -d "$d" ]; then git add "$d"; fi; done
           git commit -q -m "Data $(date -u +%FT%RZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
       - name: Build page
         run: |
           mkdir -p site/data
           cp state/latest.json site/data/latest.json
+          if [ -d state/pack ]; then cp -r state/pack site/data/pack; fi
           python3 -m radar.brief --publish site/data/brief.json
       - uses: actions/upload-pages-artifact@v3
         with:
