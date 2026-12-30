@@ -212,7 +212,7 @@
         data.models.new.length ? section("New models and what they cost", "Dollars per million tokens. Newest first.", h("table", { class: "table" },
           h("thead", {}, h("tr", {}, h("th", {}, "Model"), h("th", {}, "In"), h("th", {}, "Out"), h("th", {}, "Reads"))),
           h("tbody", {}, data.models.new.slice(0, 20).map((m) => h("tr", {}, h("td", {}, link(m.url, m.name), h("div", { class: "sub" }, day(m.at))), h("td", { class: "num" }, money(m.in)), h("td", { class: "num" }, money(m.out)), h("td", { class: "num" }, compact(m.context))))))) : null,
-        P.length ? section("Which tools are gaining users", "Downloads in the last 28 days against the 28 before. Automated installs are included, and late December runs low for everyone.", h("table", { class: "table" },
+        P.length ? section("Which tools are gaining users", "Downloads in the last 28 days against the 28 before. From npm and PyPI only, so automated installs count and other installers do not.", h("table", { class: "table" },
           h("thead", {}, h("tr", {}, h("th", {}, "Tool"), h("th", {}, "Downloads"), h("th", {}, "Change"))),
           h("tbody", {}, P.map((p) => h("tr", {}, h("td", {}, link(p.url, p.name)), h("td", { class: "num" }, compact(p.last)), h("td", { class: "num" }, `${p.change > 0 ? "+" : ""}${p.change}%`)))))) : null,
       ];
