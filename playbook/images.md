@@ -1,7 +1,7 @@
 ---
 name: images
 use_when: making or editing pictures, icons, logos, thumbnails or textures
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Images, logos and graphics
@@ -17,6 +17,7 @@ reviewed: 2026-12-30
 ## Right now
 
 - GPT-Image-2.5 Sunburst leads Arena for both making and editing images. ([Arena data](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset))
+- Qwen-Image-3.5 is a cheap second choice for editing: tied third on Arena, $0.012 per 1K image. It runs only in Alibaba's cloud, so keep private pictures out. ([MarkTechPost](https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/))
 - Qwen-Image-2.1 is the best placed open model on that board. ([Arena data](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset))
 
 ## Done means

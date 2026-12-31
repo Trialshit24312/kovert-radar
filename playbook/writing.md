@@ -1,7 +1,7 @@
 ---
 name: writing
 use_when: writing or editing anything people will read
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Writing: docs, slides, messages and posts

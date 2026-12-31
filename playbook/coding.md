@@ -1,7 +1,7 @@
 ---
 name: coding
 use_when: writing, fixing or reviewing code of any kind
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Coding: apps, scripts and fixes

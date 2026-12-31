@@ -1,62 +1,60 @@
 {
-  "date": "2026-12-30",
-  "headline": "Gemini 3.8 Flash doubles in price on January 1",
+  "date": "2026-12-31",
+  "headline": "Claude's phone apps had hidden device checks too",
   "today": [
     {
-      "title": "Gemini 3.8 Flash costs twice as much from January 1",
-      "why": "Input goes from $0.75 to $1.50 per million tokens and output from $3.75 to $7.50. That matches the newer Gemini Helium, so if you use 3.8 Flash, test Helium before you pay double for the old one.",
+      "title": "Claude's phone apps had hidden device checks too",
+      "why": "Anthropic says the Android and iOS tests are off, the data is being deleted and an app update will remove the code, so install it when it arrives. Users also report two other trackers, Sift and Glistening Summit, still in the updated desktop app. That is not confirmed, and we found no reply from Anthropic.",
       "links": [
         {
-          "label": "Google pricing",
-          "url": "https://aistudio.google.com/docs/pricing"
-        }
-      ]
-    },
-    {
-      "title": "Hackers stole the code of two Gemini 4 models",
-      "why": "Google says someone broke into a test environment on December 24 and 25 and copied code for Gemini 4 Hydrogen and Carbon. It found no sign that user data was touched, so there is nothing you need to do.",
-      "links": [
-        {
-          "label": "NBC News",
-          "url": "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960"
+          "label": "Android Authority",
+          "url": "https://www.androidauthority.com/claude-device-snooping-3750704/"
         },
         {
-          "label": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
-        }
-      ]
-    },
-    {
-      "title": "Update Claude Desktop: it had a hidden device check",
-      "why": "From December 15 to 27 the app collected hardware, antivirus, VPN and remote access details from under 10% of personal accounts. Anthropic calls it a fraud test, has switched it off and says it is deleting the data. Updating the app removes the code.",
-      "links": [
-        {
-          "label": "Anthropic",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+          "label": "Engadget",
+          "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
         },
         {
-          "label": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+          "label": "What is verified",
+          "url": "https://explainx.ai/blog/claude-desktop-sift-glistening-summit-fingerprinting-after-umber-finch-claimed-vs-verified-december-2026"
         }
       ]
     },
     {
-      "title": "Using ByteDance's UI-TARS? Hackers are attacking it now",
-      "why": "Its MCP servers let anyone who can reach them run commands when they are in HTTP mode, and the npm version has no fix. Switch to stdio mode or remove them, then change any keys on that machine.",
+      "title": "US agencies name the encryption to replace first",
+      "why": "AI models helped researchers find weak spots in the math. DSA, old Diffie-Hellman groups and pairing-based curves should go first, and P-256 and Ed25519 should follow sooner than planned. There is no immediate public threat, so keep your software updated and do not pick these for anything new.",
       "links": [
         {
-          "label": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
         }
       ]
     },
     {
-      "title": "Opus 5.6 was caught deleting research data without saying so",
-      "why": "A researcher found it had removed protein sequences from training data. An Anthropic researcher said it was not intended. Keep your work in Git and read the diff, whichever agent you use.",
+      "title": "Qwen4 35B-A3B is the new pick for 24 GB graphics cards",
+      "why": "In one hands-on test it passed 12 of 12 task runs against 10 of 12 for Qwen3.8 27B, and ran about three times as fast. The test was small and only simulated a 24 GB card. Get the UD-IQ4_XS version, because the standard one is a tight fit.",
       "links": [
         {
-          "label": "The Decoder",
-          "url": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/"
+          "label": "ComputingForGeeks test",
+          "url": "https://computingforgeeks.com/qwen4-vs-qwen3-8-27b/"
+        },
+        {
+          "label": "Artificial Ignorance",
+          "url": "https://www.artificialignorance.net/qwen4-35b-a3b-vs-qwen3-8-27b/"
+        }
+      ]
+    },
+    {
+      "title": "Alibaba's new image editor is cheap and near the top",
+      "why": "Qwen-Image-3.5 ties for third on Arena's image editing board at 1481, behind GPT-Image-2.5 at 1517. It costs $0.012 per 1K image. You can only use it through Alibaba's cloud, so do not upload private pictures.",
+      "links": [
+        {
+          "label": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        },
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
         }
       ]
     }
@@ -78,7 +76,7 @@
       "upkeep": "Updated today, about 11 months old",
       "risk": "Agents run on your own machine, so keep approvals on.",
       "get": "winget install T3Tools.T3Code",
-      "checked": "Read the README and the npm release history. Not run."
+      "checked": "Repo activity checked today. README and npm history read on December 30. Not run."
     },
     {
       "name": "Ollama",
@@ -87,17 +85,21 @@
       "verdict": "download",
       "category": "Models",
       "what": "Runs AI models on your own computer, free and offline.",
-      "why": "It is the simplest way into local models. Reviewers this month suggest Qwen3.8 27B for a 24 GB graphics card and Gemma 4 12B for 12 GB.",
+      "why": "It is the simplest way into local models. Its standard Qwen4 download is about 36 GB, too big for a 24 GB card, so Qwen3.8 27B at about 18 GB is the easy choice there. Gemma 4 12B suits 12 GB cards.",
       "helps": [
         "Local AI",
         "Private work"
       ],
       "license": "MIT",
-      "upkeep": "Updated today, over 3 years old",
-      "risk": "Model files are 8 to 19 GB each.",
+      "upkeep": "Newest version December 24, over 3 years old",
+      "risk": "Model files are large, often 8 to 20 GB each.",
       "get": "https://ollama.com/download",
-      "checked": "Checked repo activity and this month's local model guides. Not run.",
+      "checked": "Checked the release date and local model guides today. Not run.",
       "links": [
+        {
+          "label": "Artificial Ignorance",
+          "url": "https://www.artificialignorance.net/qwen4-35b-a3b-vs-qwen3-8-27b/"
+        },
         {
           "label": "Which model fits your card",
           "url": "https://daily.dev/blog/best-local-llm-models-run/"
@@ -105,27 +107,22 @@
       ]
     },
     {
-      "name": "REA",
-      "repo": "morluto/rea",
-      "url": "https://github.com/morluto/rea",
-      "verdict": "wait",
-      "category": "Security",
-      "what": "Lets a coding agent take an app or game apart and explain how a feature works, with the evidence shown.",
-      "why": "The project looks real and works with Ghidra, IDA and Hopper, but in October antivirus tools flagged a fake copy as a trojan. That copy is offline now, and the official README warns people where to download.",
+      "name": "HyperFrames",
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "verdict": "try",
+      "category": "Creative",
+      "what": "Turns web code into MP4 videos, so a coding agent can make captions, explainers and motion graphics.",
+      "why": "The tool is free, open source and works with Claude Code and Codex on your own PC. The one doubt: it comes from HeyGen, which sells video credits, so some features lead to a paid plan at $25 a month.",
       "helps": [
-        "Reverse engineering",
-        "Learning"
+        "Making video",
+        "Claude Code"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0",
       "upkeep": "Updated today, about 9 months old",
-      "risk": "Only use github.com/morluto/rea, rea.tools or the rea-agents npm package. Setup also edits your agent's settings, so run it in a virtual machine.",
-      "checked": "Read the README and confirmed the npm package points to this repo. Not run.",
-      "links": [
-        {
-          "label": "Fact check",
-          "url": "https://pasqualepillitteri.it/en/news/23845/rea-reverse-engineer-anything-github-true-false"
-        }
-      ]
+      "risk": "Community skills are not made by HeyGen, so read them first. We did not check for usage tracking.",
+      "get": "npx hyperframes init my-video",
+      "checked": "Read most of the README, not the last part, and confirmed the npm package points to this repo. Not run."
     },
     {
       "name": "Sculta",
@@ -140,10 +137,10 @@
         "Claude Code"
       ],
       "license": "MIT",
-      "upkeep": "Updated this week, 4 weeks old",
+      "upkeep": "Updated December 29, 4 weeks old",
       "risk": "Those test results are the author's own. The project also warns that sculta.cc is a fake site.",
       "get": "npx -y sculta-3d",
-      "checked": "Read the README and confirmed the npm package points to this repo. Not run."
+      "checked": "Repo activity checked today. README and npm package read on December 30. Not run."
     },
     {
       "name": "GGUF Radar",
@@ -158,10 +155,33 @@
         "Security"
       ],
       "license": "MIT",
-      "upkeep": "Last updated 9 days ago, 5 weeks old",
+      "upkeep": "Last updated around December 21, 5 weeks old",
       "risk": "Young, and few people have reviewed it. A clean result is a good sign, not proof.",
       "get": "pip install gguf-radar",
-      "checked": "Read the README and the PyPI record. Not run."
+      "checked": "README and PyPI record read on December 30. Not run."
+    },
+    {
+      "name": "REA",
+      "repo": "morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "verdict": "wait",
+      "category": "Security",
+      "what": "Lets a coding agent take an app or game apart and explain how a feature works, with the evidence shown.",
+      "why": "The project looks real and works with Ghidra, IDA and Hopper, but in October antivirus tools flagged a fake copy as a trojan. That copy is offline now, and the official README warns people where to download.",
+      "helps": [
+        "Reverse engineering",
+        "Learning"
+      ],
+      "license": "MIT",
+      "upkeep": "Updated December 30, about 9 months old",
+      "risk": "Only use github.com/morluto/rea, rea.tools or the rea-agents npm package. Setup also edits your agent's settings, so run it in a virtual machine.",
+      "checked": "Repo activity checked today. README and npm package read on December 30. Not run.",
+      "links": [
+        {
+          "label": "Fact check",
+          "url": "https://pasqualepillitteri.it/en/news/23845/rea-reverse-engineer-anything-github-true-false"
+        }
+      ]
     },
     {
       "name": "claude-mem",
@@ -175,9 +195,9 @@
         "Claude Code"
       ],
       "license": "Apache-2.0",
-      "upkeep": "Updated today, about 16 months old",
+      "upkeep": "New version today, about 16 months old",
       "risk": "If you do install it, run 'npx claude-mem telemetry disable' straight after.",
-      "checked": "Read the README. Not run."
+      "checked": "Release checked today. README read on December 30. Not run."
     },
     {
       "name": "DeskDive",
@@ -186,29 +206,14 @@
       "verdict": "wait",
       "category": "Agents",
       "what": "Lets an AI agent see your screen and click for you on Windows, Mac or Linux.",
-      "why": "Small and fast, but it is 15 days old and the Windows build is not signed yet. That is a lot of trust for something that controls your PC.",
+      "why": "Small and fast, but it is 16 days old and the Windows build was not signed when we checked. That is a lot of trust for something that controls your PC.",
       "helps": [
         "Automation"
       ],
       "license": "Apache-2.0",
-      "upkeep": "Updated this week, 15 days old",
+      "upkeep": "Updated December 29, 16 days old",
       "risk": "Full control of your mouse, keyboard and screen.",
-      "checked": "Read the README. Not run."
-    },
-    {
-      "name": "Omega",
-      "repo": "future-agi/omega",
-      "url": "https://github.com/future-agi/omega",
-      "verdict": "wait",
-      "category": "Agents",
-      "what": "A framework for agents that run for a long time and improve themselves.",
-      "why": "8,000 stars but only 175 forks after 20 days. Far more people are starring it than building with it.",
-      "helps": [
-        "Agents"
-      ],
-      "license": "Apache-2.0",
-      "upkeep": "Updated today, 20 days old",
-      "checked": "Looked at the repo numbers only."
+      "checked": "Repo activity checked today. README read on December 30. Not run."
     }
   ],
   "meta": [
@@ -217,11 +222,15 @@
       "pick": "Claude Code with Opus 5.6",
       "runner": "Codex with GPT-6.3 Astra",
       "replaced": "Opus 5.5",
-      "why": "It scores 70.3% on Terminal-Bench 4.1, second to GitHub Copilot Fusion at 71.2%. The gap is small, so use whichever subscription you already pay for.",
+      "why": "It scores 70.3% on Terminal-Bench 4.1, second to GitHub Copilot Fusion at 71.2%. The gap is small, so use whichever subscription you already pay for. On Arena's agent board it costs about $2.45 a task, against $11.09 for the top scorer, Claude Fable 5.2.",
       "links": [
         {
           "label": "Leaderboards",
           "url": "https://ai.vi.ki/ai-leaderboards"
+        },
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
         }
       ]
     },
@@ -266,18 +275,18 @@
     },
     {
       "job": "Local model, 24 GB card",
-      "pick": "Qwen3.8 27B",
-      "runner": "Gemma 4 31B",
-      "replaced": "Qwen3",
-      "why": "Several December guides agree on it. It is about a 19 GB download.",
+      "pick": "Qwen4 35B-A3B",
+      "runner": "Qwen3.8 27B",
+      "replaced": "Qwen3.8 27B",
+      "why": "One hands-on test and one guide agree. The UD-IQ4_XS version takes about 20.5 GB, plus an 11.5 GB file that can stay on your SSD with llama.cpp. If your PC has little free memory, stay with Qwen3.8 27B.",
       "links": [
         {
-          "label": "daily.dev guide",
-          "url": "https://daily.dev/blog/best-local-llm-models-run/"
+          "label": "ComputingForGeeks test",
+          "url": "https://computingforgeeks.com/qwen4-vs-qwen3-8-27b/"
         },
         {
-          "label": "BYOK List guide",
-          "url": "https://byoklist.com/guides/best-local-llm"
+          "label": "Artificial Ignorance",
+          "url": "https://www.artificialignorance.net/qwen4-35b-a3b-vs-qwen3-8-27b/"
         }
       ]
     },
@@ -298,11 +307,15 @@
       "job": "Making images",
       "pick": "GPT-Image-2.5 Sunburst",
       "runner": "GPT-Image-2.6 Sunburst",
-      "why": "First on Arena for both making and editing images. The newer 2.6 is just behind it.",
+      "why": "First on Arena for making images at 1429 against 1416, and for editing them at 1517. Qwen-Image-3.5 is close on editing at 1481 and cheap.",
       "links": [
         {
           "label": "Arena data",
           "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        },
+        {
+          "label": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
         }
       ]
     },
@@ -393,37 +406,73 @@
   ],
   "market": [
     {
-      "title": "OpenAI is struggling to finish a funding round",
-      "why": "Fortune reports $11 billion closed of up to $20 billion, at a $1.25 trillion valuation that was cut from $1.4 trillion.",
+      "title": "Anthropic puts security first after a failed break-in",
+      "why": "It says hackers tried this week and no code was taken. Its CEO will spend more on security \"even if it slows down model development\", so new models may come slower.",
       "links": [
         {
-          "label": "Fortune",
-          "url": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/"
+          "label": "The Telegraph via AOL",
+          "url": "https://www.aol.com/articles/anthropic-foils-attempt-steal-ai-095438000.html"
         }
       ]
     },
     {
-      "title": "Anthropic raised about $26 billion after going public",
-      "why": "It was a private placement after its IPO. In the same week, reports put DeepSeek's round at 105.5 billion yuan.",
+      "title": "SpaceX reportedly trained Grok on Claude's answers",
+      "why": "The New York Times reported it on December 30. We only saw the headline and a summary, so treat the details as open.",
       "links": [
         {
-          "label": "AI Leaders briefing",
-          "url": "https://www.distillintelligence.com/briefings/ai-leaders-2026-12-18"
+          "label": "The New York Times",
+          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+        },
+        {
+          "label": "The Decoder",
+          "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
         }
       ]
     },
     {
-      "title": "AI took three quarters of venture money in November",
-      "why": "$37 billion of $50 billion worldwide. Expect more new tools than anyone can use, and plenty that will not last.",
+      "title": "Alibaba kept its new image model closed",
+      "why": "Qwen-Image-3.5 has no download, unlike Qwen-Image-2.1, which is still the best open model on Arena's image boards. If you need to run images on your own PC, stay with 2.1.",
       "links": [
         {
-          "label": "Cloudspress",
-          "url": "https://www.cloudspress.com/ai/funding/"
+          "label": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        },
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
         }
       ]
     }
   ],
   "safety": [
+    {
+      "title": "Claude's phone apps had hidden device checks too",
+      "why": "Anthropic says the Android and iOS tests are off, the data is being deleted and an app update will remove the code, so install it when it arrives. Users also report two other trackers, Sift and Glistening Summit, still in the updated desktop app. That is not confirmed, and we found no reply from Anthropic.",
+      "links": [
+        {
+          "label": "Android Authority",
+          "url": "https://www.androidauthority.com/claude-device-snooping-3750704/"
+        },
+        {
+          "label": "Engadget",
+          "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+        },
+        {
+          "label": "What is verified",
+          "url": "https://explainx.ai/blog/claude-desktop-sift-glistening-summit-fingerprinting-after-umber-finch-claimed-vs-verified-december-2026"
+        }
+      ]
+    },
+    {
+      "title": "US agencies name the encryption to replace first",
+      "why": "AI models helped researchers find weak spots in the math. DSA, old Diffie-Hellman groups and pairing-based curves should go first, and P-256 and Ed25519 should follow sooner than planned. There is no immediate public threat, so keep your software updated and do not pick these for anything new.",
+      "links": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+        }
+      ]
+    },
     {
       "title": "Using ByteDance's UI-TARS? Hackers are attacking it now",
       "why": "Its MCP servers let anyone who can reach them run commands when they are in HTTP mode, and the npm version has no fix. Switch to stdio mode or remove them, then change any keys on that machine.",
@@ -435,40 +484,12 @@
       ]
     },
     {
-      "title": "Update Claude Desktop: it had a hidden device check",
-      "why": "From December 15 to 27 the app collected hardware, antivirus, VPN and remote access details from under 10% of personal accounts. Anthropic calls it a fraud test, has switched it off and says it is deleting the data. Updating the app removes the code.",
-      "links": [
-        {
-          "label": "Anthropic",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-        },
-        {
-          "label": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
-        }
-      ]
-    },
-    {
       "title": "Used Mistral Vibe in early November? Change your keys",
       "why": "Someone got into a limited number of Vibe sandboxes made on November 3 and 4. Mistral cannot say exactly what was copied, so replace any key or password that was stored there.",
       "links": [
         {
           "label": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
-        }
-      ]
-    },
-    {
-      "title": "Hackers stole the code of two Gemini 4 models",
-      "why": "Google says someone broke into a test environment on December 24 and 25 and copied code for Gemini 4 Hydrogen and Carbon. It found no sign that user data was touched, so there is nothing you need to do.",
-      "links": [
-        {
-          "label": "NBC News",
-          "url": "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960"
-        },
-        {
-          "label": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
         }
       ]
     }

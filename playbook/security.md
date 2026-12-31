@@ -1,7 +1,7 @@
 ---
 name: security
 use_when: checking code or a PC for risks, or learning how software works inside
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Security and reverse engineering
@@ -20,7 +20,8 @@ reviewed: 2026-12-30
 - Wait on REA. In October a fake copy was flagged as a trojan, and the real setup edits the settings of your agent. If the owner still wants it, use only the official repo and a virtual machine. ([fact check](https://pasqualepillitteri.it/en/news/23845/rea-reverse-engineer-anything-github-true-false))
 - GGUF Radar checks local AI model files for malware without running them. ([GGUF Radar](https://github.com/Root0ne/gguf-radar))
 - ByteDance's UI-TARS MCP servers are under attack in HTTP mode, and the npm version has no fix. ([BleepingComputer](https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/))
-- Claude Desktop had a hidden device check in December. Updating the app removes it. ([Anthropic](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
+- Claude Desktop and the Claude phone apps had hidden device checks in December. Updating the desktop app removes its check, and phone updates are on the way. Users report two more trackers in the updated desktop app, which is not confirmed. ([What is verified](https://explainx.ai/blog/claude-desktop-sift-glistening-summit-fingerprinting-after-umber-finch-claimed-vs-verified-december-2026))
+- For new work, do not choose DSA, old Diffie-Hellman groups or pairing-based curves. US agencies want them replaced first after AI found weak spots. Use post-quantum options where the software supports them. ([SecurityWeek](https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/))
 
 ## Done means
 

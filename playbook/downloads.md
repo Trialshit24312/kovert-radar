@@ -1,7 +1,7 @@
 ---
 name: downloads
 use_when: picking, installing or recommending anything
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Choosing a tool, repo, app or model
@@ -19,6 +19,7 @@ reviewed: 2026-12-30
 
 - Wait on claude-mem: tracking is on by default and it updates itself. ([claude-mem](https://github.com/thedotmack/claude-mem))
 - sculta.cc is a fake site for Sculta. Use only the GitHub repo or npm. ([Sculta](https://github.com/wrong-nebula/sculta))
+- Local model for a 24 GB graphics card: Qwen4 35B-A3B in the UD-IQ4_XS size. A small hands-on test found it faster than Qwen3.8 27B and at least as good. With little free system memory, use Qwen3.8 27B. ([ComputingForGeeks](https://computingforgeeks.com/qwen4-vs-qwen3-8-27b/))
 
 ## Done means
 

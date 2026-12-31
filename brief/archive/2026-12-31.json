@@ -1,0 +1,510 @@
+{
+  "date": "2026-12-31",
+  "headline": "Claude's phone apps had hidden device checks too",
+  "today": [
+    {
+      "title": "Claude's phone apps had hidden device checks too",
+      "why": "Anthropic says the Android and iOS tests are off, the data is being deleted and an app update will remove the code, so install it when it arrives. Users also report two other trackers, Sift and Glistening Summit, still in the updated desktop app. That is not confirmed, and we found no reply from Anthropic.",
+      "links": [
+        {
+          "label": "Android Authority",
+          "url": "https://www.androidauthority.com/claude-device-snooping-3750704/"
+        },
+        {
+          "label": "Engadget",
+          "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+        },
+        {
+          "label": "What is verified",
+          "url": "https://explainx.ai/blog/claude-desktop-sift-glistening-summit-fingerprinting-after-umber-finch-claimed-vs-verified-december-2026"
+        }
+      ]
+    },
+    {
+      "title": "US agencies name the encryption to replace first",
+      "why": "AI models helped researchers find weak spots in the math. DSA, old Diffie-Hellman groups and pairing-based curves should go first, and P-256 and Ed25519 should follow sooner than planned. There is no immediate public threat, so keep your software updated and do not pick these for anything new.",
+      "links": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+        }
+      ]
+    },
+    {
+      "title": "Qwen4 35B-A3B is the new pick for 24 GB graphics cards",
+      "why": "In one hands-on test it passed 12 of 12 task runs against 10 of 12 for Qwen3.8 27B, and ran about three times as fast. The test was small and only simulated a 24 GB card. Get the UD-IQ4_XS version, because the standard one is a tight fit.",
+      "links": [
+        {
+          "label": "ComputingForGeeks test",
+          "url": "https://computingforgeeks.com/qwen4-vs-qwen3-8-27b/"
+        },
+        {
+          "label": "Artificial Ignorance",
+          "url": "https://www.artificialignorance.net/qwen4-35b-a3b-vs-qwen3-8-27b/"
+        }
+      ]
+    },
+    {
+      "title": "Alibaba's new image editor is cheap and near the top",
+      "why": "Qwen-Image-3.5 ties for third on Arena's image editing board at 1481, behind GPT-Image-2.5 at 1517. It costs $0.012 per 1K image. You can only use it through Alibaba's cloud, so do not upload private pictures.",
+      "links": [
+        {
+          "label": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        },
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ]
+    }
+  ],
+  "picks": [
+    {
+      "name": "T3 Code",
+      "repo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "verdict": "download",
+      "category": "Coding",
+      "what": "One app that runs Claude Code, Codex and other coding agents on your PC, with phone apps to check and approve work.",
+      "why": "It uses the subscriptions you already have, and nothing is resold. Start a job at your desk and approve the next step from your phone.",
+      "helps": [
+        "Claude Code",
+        "Working from your phone"
+      ],
+      "license": "MIT",
+      "upkeep": "Updated today, about 11 months old",
+      "risk": "Agents run on your own machine, so keep approvals on.",
+      "get": "winget install T3Tools.T3Code",
+      "checked": "Repo activity checked today. README and npm history read on December 30. Not run."
+    },
+    {
+      "name": "Ollama",
+      "repo": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "verdict": "download",
+      "category": "Models",
+      "what": "Runs AI models on your own computer, free and offline.",
+      "why": "It is the simplest way into local models. Its standard Qwen4 download is about 36 GB, too big for a 24 GB card, so Qwen3.8 27B at about 18 GB is the easy choice there. Gemma 4 12B suits 12 GB cards.",
+      "helps": [
+        "Local AI",
+        "Private work"
+      ],
+      "license": "MIT",
+      "upkeep": "Newest version December 24, over 3 years old",
+      "risk": "Model files are large, often 8 to 20 GB each.",
+      "get": "https://ollama.com/download",
+      "checked": "Checked the release date and local model guides today. Not run.",
+      "links": [
+        {
+          "label": "Artificial Ignorance",
+          "url": "https://www.artificialignorance.net/qwen4-35b-a3b-vs-qwen3-8-27b/"
+        },
+        {
+          "label": "Which model fits your card",
+          "url": "https://daily.dev/blog/best-local-llm-models-run/"
+        }
+      ]
+    },
+    {
+      "name": "HyperFrames",
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "verdict": "try",
+      "category": "Creative",
+      "what": "Turns web code into MP4 videos, so a coding agent can make captions, explainers and motion graphics.",
+      "why": "The tool is free, open source and works with Claude Code and Codex on your own PC. The one doubt: it comes from HeyGen, which sells video credits, so some features lead to a paid plan at $25 a month.",
+      "helps": [
+        "Making video",
+        "Claude Code"
+      ],
+      "license": "Apache-2.0",
+      "upkeep": "Updated today, about 9 months old",
+      "risk": "Community skills are not made by HeyGen, so read them first. We did not check for usage tracking.",
+      "get": "npx hyperframes init my-video",
+      "checked": "Read most of the README, not the last part, and confirmed the npm package points to this repo. Not run."
+    },
+    {
+      "name": "Sculta",
+      "repo": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "verdict": "try",
+      "category": "Creative",
+      "what": "Lets an AI agent build 3D models from short text scripts and check its own work, without Blender.",
+      "why": "It is small and needs no graphics card. The author's tests show it passing 95.5% of tasks against 79.1% for scripting Blender.",
+      "helps": [
+        "Games and 3D",
+        "Claude Code"
+      ],
+      "license": "MIT",
+      "upkeep": "Updated December 29, 4 weeks old",
+      "risk": "Those test results are the author's own. The project also warns that sculta.cc is a fake site.",
+      "get": "npx -y sculta-3d",
+      "checked": "Repo activity checked today. README and npm package read on December 30. Not run."
+    },
+    {
+      "name": "GGUF Radar",
+      "repo": "Root0ne/gguf-radar",
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "verdict": "try",
+      "category": "Security",
+      "what": "Scans local AI model files for hidden malware and tampered chat templates, without running them.",
+      "why": "Random model files are a real risk, and this checks one in seconds. Scan before you load anything from a name you do not know.",
+      "helps": [
+        "Local AI",
+        "Security"
+      ],
+      "license": "MIT",
+      "upkeep": "Last updated around December 21, 5 weeks old",
+      "risk": "Young, and few people have reviewed it. A clean result is a good sign, not proof.",
+      "get": "pip install gguf-radar",
+      "checked": "README and PyPI record read on December 30. Not run."
+    },
+    {
+      "name": "REA",
+      "repo": "morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "verdict": "wait",
+      "category": "Security",
+      "what": "Lets a coding agent take an app or game apart and explain how a feature works, with the evidence shown.",
+      "why": "The project looks real and works with Ghidra, IDA and Hopper, but in October antivirus tools flagged a fake copy as a trojan. That copy is offline now, and the official README warns people where to download.",
+      "helps": [
+        "Reverse engineering",
+        "Learning"
+      ],
+      "license": "MIT",
+      "upkeep": "Updated December 30, about 9 months old",
+      "risk": "Only use github.com/morluto/rea, rea.tools or the rea-agents npm package. Setup also edits your agent's settings, so run it in a virtual machine.",
+      "checked": "Repo activity checked today. README and npm package read on December 30. Not run.",
+      "links": [
+        {
+          "label": "Fact check",
+          "url": "https://pasqualepillitteri.it/en/news/23845/rea-reverse-engineer-anything-github-true-false"
+        }
+      ]
+    },
+    {
+      "name": "claude-mem",
+      "repo": "thedotmack/claude-mem",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "verdict": "wait",
+      "category": "Knowledge",
+      "what": "Gives coding agents a memory that carries over between sessions.",
+      "why": "Useful idea and very popular, but usage tracking is on by default, it updates itself, and setup asks for a work email that you can skip.",
+      "helps": [
+        "Claude Code"
+      ],
+      "license": "Apache-2.0",
+      "upkeep": "New version today, about 16 months old",
+      "risk": "If you do install it, run 'npx claude-mem telemetry disable' straight after.",
+      "checked": "Release checked today. README read on December 30. Not run."
+    },
+    {
+      "name": "DeskDive",
+      "repo": "lymvista/DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "verdict": "wait",
+      "category": "Agents",
+      "what": "Lets an AI agent see your screen and click for you on Windows, Mac or Linux.",
+      "why": "Small and fast, but it is 16 days old and the Windows build was not signed when we checked. That is a lot of trust for something that controls your PC.",
+      "helps": [
+        "Automation"
+      ],
+      "license": "Apache-2.0",
+      "upkeep": "Updated December 29, 16 days old",
+      "risk": "Full control of your mouse, keyboard and screen.",
+      "checked": "Repo activity checked today. README read on December 30. Not run."
+    }
+  ],
+  "meta": [
+    {
+      "job": "Coding agent",
+      "pick": "Claude Code with Opus 5.6",
+      "runner": "Codex with GPT-6.3 Astra",
+      "replaced": "Opus 5.5",
+      "why": "It scores 70.3% on Terminal-Bench 4.1, second to GitHub Copilot Fusion at 71.2%. The gap is small, so use whichever subscription you already pay for. On Arena's agent board it costs about $2.45 a task, against $11.09 for the top scorer, Claude Fable 5.2.",
+      "links": [
+        {
+          "label": "Leaderboards",
+          "url": "https://ai.vi.ki/ai-leaderboards"
+        },
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ]
+    },
+    {
+      "job": "Building websites and apps",
+      "pick": "GPT-6.3 Astra",
+      "runner": "Claude Opus 5.6",
+      "replaced": "Claude Fable 5.2 and Opus 5.5",
+      "why": "Still first on Arena's website board, but Opus 5.6 has nearly caught up: 1933 against 1914 on December 29.",
+      "links": [
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ]
+    },
+    {
+      "job": "Chat and general questions",
+      "pick": "GPT-6.3 Astra",
+      "runner": "Gemini 4 Carbon",
+      "replaced": "Gemini 4 Carbon",
+      "why": "First on Arena's chat board at 1551 against 1531 on December 28. A different test, the Artificial Analysis index, puts Claude Opus 5.6 first at 65 against 61.",
+      "links": [
+        {
+          "label": "Leaderboards",
+          "url": "https://ai.vi.ki/ai-leaderboards"
+        }
+      ]
+    },
+    {
+      "job": "Cheap bulk work",
+      "pick": "Gemini Helium",
+      "runner": "Claude Sonnet 5.6",
+      "replaced": "Gemini 4 Hydrogen",
+      "why": "$1.50 in and $7.50 out per million tokens, and Google says it uses fewer tokens per task. That claim has not been checked independently.",
+      "links": [
+        {
+          "label": "The New Stack",
+          "url": "https://thenewstack.io/google-gemini-helium-model/"
+        }
+      ]
+    },
+    {
+      "job": "Local model, 24 GB card",
+      "pick": "Qwen4 35B-A3B",
+      "runner": "Qwen3.8 27B",
+      "replaced": "Qwen3.8 27B",
+      "why": "One hands-on test and one guide agree. The UD-IQ4_XS version takes about 20.5 GB, plus an 11.5 GB file that can stay on your SSD with llama.cpp. If your PC has little free memory, stay with Qwen3.8 27B.",
+      "links": [
+        {
+          "label": "ComputingForGeeks test",
+          "url": "https://computingforgeeks.com/qwen4-vs-qwen3-8-27b/"
+        },
+        {
+          "label": "Artificial Ignorance",
+          "url": "https://www.artificialignorance.net/qwen4-35b-a3b-vs-qwen3-8-27b/"
+        }
+      ]
+    },
+    {
+      "job": "Local model, 12 GB card",
+      "pick": "Gemma 4 12B",
+      "runner": "Qwen3.5 9B",
+      "replaced": "Gemma 3",
+      "why": "About 8 GB to download, which leaves room for a longer conversation.",
+      "links": [
+        {
+          "label": "daily.dev guide",
+          "url": "https://daily.dev/blog/best-local-llm-models-run/"
+        }
+      ]
+    },
+    {
+      "job": "Making images",
+      "pick": "GPT-Image-2.5 Sunburst",
+      "runner": "GPT-Image-2.6 Sunburst",
+      "why": "First on Arena for making images at 1429 against 1416, and for editing them at 1517. Qwen-Image-3.5 is close on editing at 1481 and cheap.",
+      "links": [
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        },
+        {
+          "label": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        }
+      ]
+    },
+    {
+      "job": "Making video",
+      "pick": "Muse Video 2",
+      "runner": "Dreamina Seedance 2.6",
+      "why": "Leads Arena's text to video board at 1612 against 1583.",
+      "links": [
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Testing AI output (evals)",
+      "way": "rising",
+      "why": "In one study of 390 AI engineer job ads, 56% asked for it, more than the 50% that asked for agents. Start with ten example inputs and the answers you expect.",
+      "links": [
+        {
+          "label": "Metana",
+          "url": "https://metana.io/blog/ai-skills-to-learn"
+        }
+      ]
+    },
+    {
+      "name": "Agents and MCP",
+      "way": "rising",
+      "why": "24% of posts in December's Hacker News hiring thread mention AI agents, up from a usual 19%. Building one small MCP server for a tool you already use teaches most of it.",
+      "links": [
+        {
+          "label": "December hiring thread",
+          "url": "https://news.ycombinator.com/item?id=50716606"
+        },
+        {
+          "label": "MCP docs",
+          "url": "https://modelcontextprotocol.io"
+        }
+      ]
+    },
+    {
+      "name": "Securing AI agents",
+      "way": "rising",
+      "why": "Hiring managers want proof that agents behave, plus threat detection and threat modelling. It suits anyone who already knows security.",
+      "links": [
+        {
+          "label": "Salt",
+          "url": "https://welovesalt.com/insights/in-demand-tech-skills-2027"
+        }
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "way": "rising",
+      "why": "Now in 27% of those hiring posts, up from a usual 21% and just ahead of Python. Most AI apps and agent tools have a TypeScript side.",
+      "links": [
+        {
+          "label": "December hiring thread",
+          "url": "https://news.ycombinator.com/item?id=50716606"
+        }
+      ]
+    },
+    {
+      "name": "Python",
+      "way": "steady",
+      "why": "Still the base layer: 71% of 3,449 AI engineer listings asked for it.",
+      "links": [
+        {
+          "label": "Metana",
+          "url": "https://metana.io/blog/ai-skills-to-learn"
+        }
+      ]
+    },
+    {
+      "name": "Knowing AI on its own",
+      "way": "fading",
+      "why": "Employers now list about 23 jobs that ask for AI skills for every job with AI in the title. Pair AI with something else you are good at.",
+      "links": [
+        {
+          "label": "Salt",
+          "url": "https://welovesalt.com/insights/in-demand-tech-skills-2027"
+        }
+      ]
+    }
+  ],
+  "market": [
+    {
+      "title": "Anthropic puts security first after a failed break-in",
+      "why": "It says hackers tried this week and no code was taken. Its CEO will spend more on security \"even if it slows down model development\", so new models may come slower.",
+      "links": [
+        {
+          "label": "The Telegraph via AOL",
+          "url": "https://www.aol.com/articles/anthropic-foils-attempt-steal-ai-095438000.html"
+        }
+      ]
+    },
+    {
+      "title": "SpaceX reportedly trained Grok on Claude's answers",
+      "why": "The New York Times reported it on December 30. We only saw the headline and a summary, so treat the details as open.",
+      "links": [
+        {
+          "label": "The New York Times",
+          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+        },
+        {
+          "label": "The Decoder",
+          "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
+        }
+      ]
+    },
+    {
+      "title": "Alibaba kept its new image model closed",
+      "why": "Qwen-Image-3.5 has no download, unlike Qwen-Image-2.1, which is still the best open model on Arena's image boards. If you need to run images on your own PC, stay with 2.1.",
+      "links": [
+        {
+          "label": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        },
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        }
+      ]
+    }
+  ],
+  "safety": [
+    {
+      "title": "Claude's phone apps had hidden device checks too",
+      "why": "Anthropic says the Android and iOS tests are off, the data is being deleted and an app update will remove the code, so install it when it arrives. Users also report two other trackers, Sift and Glistening Summit, still in the updated desktop app. That is not confirmed, and we found no reply from Anthropic.",
+      "links": [
+        {
+          "label": "Android Authority",
+          "url": "https://www.androidauthority.com/claude-device-snooping-3750704/"
+        },
+        {
+          "label": "Engadget",
+          "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+        },
+        {
+          "label": "What is verified",
+          "url": "https://explainx.ai/blog/claude-desktop-sift-glistening-summit-fingerprinting-after-umber-finch-claimed-vs-verified-december-2026"
+        }
+      ]
+    },
+    {
+      "title": "US agencies name the encryption to replace first",
+      "why": "AI models helped researchers find weak spots in the math. DSA, old Diffie-Hellman groups and pairing-based curves should go first, and P-256 and Ed25519 should follow sooner than planned. There is no immediate public threat, so keep your software updated and do not pick these for anything new.",
+      "links": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+        }
+      ]
+    },
+    {
+      "title": "Using ByteDance's UI-TARS? Hackers are attacking it now",
+      "why": "Its MCP servers let anyone who can reach them run commands when they are in HTTP mode, and the npm version has no fix. Switch to stdio mode or remove them, then change any keys on that machine.",
+      "links": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+        }
+      ]
+    },
+    {
+      "title": "Used Mistral Vibe in early November? Change your keys",
+      "why": "Someone got into a limited number of Vibe sandboxes made on November 3 and 4. Mistral cannot say exactly what was copied, so replace any key or password that was stored there.",
+      "links": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        }
+      ]
+    }
+  ],
+  "dates": [
+    {
+      "date": "2027-01-01",
+      "title": "Gemini 3.8 Flash doubles in price",
+      "why": "To $1.50 in and $7.50 out per million tokens, the same as Gemini Helium.",
+      "links": [
+        {
+          "label": "Google pricing",
+          "url": "https://aistudio.google.com/docs/pricing"
+        }
+      ]
+    }
+  ]
+}

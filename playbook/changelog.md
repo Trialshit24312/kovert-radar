@@ -1,10 +1,17 @@
 ---
 name: changelog
 use_when: seeing what changed in the advice
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # What changed
+
+## 2026-12-31
+
+- downloads: Qwen4 35B-A3B is the local model for 24 GB cards, because a hands-on test and a separate guide both prefer it to Qwen3.8 27B.
+- images: added Qwen-Image-3.5 as a cheap choice for editing, because it tied for third on Arena this week.
+- security: the Claude device check also reached the phone apps, and two more trackers are reported but not confirmed.
+- security: named the encryption types that US agencies want replaced first.
 
 ## 2026-12-30
 

@@ -1,7 +1,7 @@
 ---
 name: automation
 use_when: making something run by itself, a bot, an agent, or a connection between apps
-reviewed: 2026-12-30
+reviewed: 2026-12-31
 ---
 
 # Automation: bots, agents, scheduled jobs and MCP
