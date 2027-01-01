@@ -1,10 +1,18 @@
 ---
 name: changelog
 use_when: seeing what changed in the advice
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # What changed
+
+## 2027-01-01
+
+- coding: ChatGPT's desktop app sent uncommitted code to OpenAI until December 31, so keys in those files need replacing.
+- security: the newest Claude Desktop drops two hidden device checks, but the Sift tracker is still there.
+- security: new SSH keys should use the OpenSSH 10.7 default, because Ed25519 is no longer its first choice.
+- games: added Roblox's official plugin, because it comes from Roblox and guides the setup.
+- automation: avoid Gemini 3.6 and 3.7 Flash, because the price doubled and they are being retired.
 
 ## 2026-12-31
 

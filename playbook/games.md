@@ -1,7 +1,7 @@
 ---
 name: games
 use_when: making a game, game script, map, mod, 3D model or game art
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # Games, mods and 3D
@@ -24,6 +24,7 @@ reviewed: 2026-12-31
 - Late 2026 Roblox hits always show the next goal, such as a rarer pet to unlock. The steal craze is cooling, so do not copy it as is. ([Samu-Rox Studio](https://note.com/samurox_studio/n/n959071ce19b9?hl=en))
 - Sculta builds and checks 3D models from short scripts without Blender. It is 4 weeks old, so try it on something small. ([Sculta](https://github.com/wrong-nebula/sculta))
 - Stay away from Roblox executors, script hubs and spoofers. They break the rules and often carry malware. (radar)
+- Roblox has an official plugin that sets up the Studio connection for Claude Code, Cowork and Codex. Use it if Studio is not connected yet. ([Roblox](https://github.com/Roblox/roblox-studio-agent-plugin))
 
 ## Done means
 

@@ -1,7 +1,7 @@
 ---
 name: downloads
 use_when: picking, installing or recommending anything
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # Choosing a tool, repo, app or model

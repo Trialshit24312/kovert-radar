@@ -1,60 +1,64 @@
 {
-  "date": "2026-12-31",
-  "headline": "Claude's phone apps had hidden device checks too",
+  "date": "2027-01-01",
+  "headline": "Used ChatGPT's desktop app to code? Check your keys",
   "today": [
     {
-      "title": "Claude's phone apps had hidden device checks too",
-      "why": "Anthropic says the Android and iOS tests are off, the data is being deleted and an app update will remove the code, so install it when it arrives. Users also report two other trackers, Sift and Glistening Summit, still in the updated desktop app. That is not confirmed, and we found no reply from Anthropic.",
+      "title": "ChatGPT's desktop app sent code to OpenAI with analytics off",
+      "why": "From June until December 31, its Codex agent sent your uncommitted changes and new files to OpenAI, even with analytics off. OpenAI says it was a bug, it is switched off, and the data is being deleted. Replace any key or password that sat in those files. Files listed in .gitignore were not sent in tests, and the Codex command line tool was not affected.",
       "links": [
         {
-          "label": "Android Authority",
-          "url": "https://www.androidauthority.com/claude-device-snooping-3750704/"
+          "label": "OfficeChai",
+          "url": "https://officechai.com/ai/openai-admits-chatgpt-desktop-sent-users-code-changes-to-its-servers-even-with-analytics-turned-off/"
         },
         {
-          "label": "Engadget",
-          "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
-        },
-        {
-          "label": "What is verified",
-          "url": "https://explainx.ai/blog/claude-desktop-sift-glistening-summit-fingerprinting-after-umber-finch-claimed-vs-verified-december-2026"
+          "label": "What to check",
+          "url": "https://enjoy.dev/blog/codex-uploaded-local-code/"
         }
       ]
     },
     {
-      "title": "US agencies name the encryption to replace first",
-      "why": "AI models helped researchers find weak spots in the math. DSA, old Diffie-Hellman groups and pairing-based curves should go first, and P-256 and Ed25519 should follow sooner than planned. There is no immediate public threat, so keep your software updated and do not pick these for anything new.",
+      "title": "Claude's desktop app still sends data to a fraud checker",
+      "why": "Version 20.10192.1 removes the two hidden device checks, so update to it. A third tracker, from a company called Sift, is still there and nobody has found an off switch. New headlines say Anthropic admits Sift also got chat titles for two and a half years. We could not open those reports, so keep private details out of chats until the facts are clear.",
       "links": [
         {
-          "label": "SecurityWeek",
-          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+          "label": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/31/first-claude-desktop-data-stealer-deletion-opened-the-door-for-a-second"
+        },
+        {
+          "label": "Version by version",
+          "url": "https://enjoy.dev/blog/claude-desktop-umber-finch/"
+        },
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
         }
       ]
     },
     {
-      "title": "Qwen4 35B-A3B is the new pick for 24 GB graphics cards",
-      "why": "In one hands-on test it passed 12 of 12 task runs against 10 of 12 for Qwen3.8 27B, and ran about three times as fast. The test was small and only simulated a 24 GB card. Get the UD-IQ4_XS version, because the standard one is a tight fit.",
+      "title": "Grok 5 is good, but not a reason to switch",
+      "why": "The beta scores 60 on the independent Artificial Analysis index, behind Claude Opus 5.6 at 65 and GPT-6.3 Astra at 61. It did come first on that group's office work test. For now you need the $200 a month plan or an accepted request, so wait for the full release.",
       "links": [
         {
-          "label": "ComputingForGeeks test",
-          "url": "https://computingforgeeks.com/qwen4-vs-qwen3-8-27b/"
+          "label": "Nacionale",
+          "url": "https://www.nacionale.com/en/articles/is-grok-5-better-than-claude-chatgpt-benchmarks-compared"
         },
         {
-          "label": "Artificial Ignorance",
-          "url": "https://www.artificialignorance.net/qwen4-35b-a3b-vs-qwen3-8-27b/"
+          "label": "AIStockWire",
+          "url": "https://aistockwire.com/blog/grok-5-vs-claude-opus-5-6-gpt-6-3-astra-gemini-4-neon-price-spacex-spcx"
         }
       ]
     },
     {
-      "title": "Alibaba's new image editor is cheap and near the top",
-      "why": "Qwen-Image-3.5 ties for third on Arena's image editing board at 1481, behind GPT-Image-2.5 at 1517. It costs $0.012 per 1K image. You can only use it through Alibaba's cloud, so do not upload private pictures.",
+      "title": "Google's older Flash models now cost twice as much",
+      "why": "OpenRouter lists Gemini 3.6 and 3.7 Flash at $1.50 in and $7.50 out per million tokens, the same as the newer Gemini Helium. Both leave OpenRouter on January 28. If a bot of yours uses one, move it now.",
       "links": [
         {
-          "label": "MarkTechPost",
-          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+          "label": "Gemini 3.7 Flash",
+          "url": "https://openrouter.ai/google/gemini-3.7-flash"
         },
         {
-          "label": "Arena data",
-          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+          "label": "Gemini 3.6 Flash",
+          "url": "https://openrouter.ai/google/gemini-3.6-flash"
         }
       ]
     }
@@ -76,7 +80,7 @@
       "upkeep": "Updated today, about 11 months old",
       "risk": "Agents run on your own machine, so keep approvals on.",
       "get": "winget install T3Tools.T3Code",
-      "checked": "Repo activity checked today. README and npm history read on December 30. Not run."
+      "checked": "Repo activity checked January 1. README and npm history read on December 30. Not run."
     },
     {
       "name": "Ollama",
@@ -94,7 +98,7 @@
       "upkeep": "Newest version December 24, over 3 years old",
       "risk": "Model files are large, often 8 to 20 GB each.",
       "get": "https://ollama.com/download",
-      "checked": "Checked the release date and local model guides today. Not run.",
+      "checked": "Release date checked January 1, local model guides on December 31. Not run.",
       "links": [
         {
           "label": "Artificial Ignorance",
@@ -119,10 +123,28 @@
         "Claude Code"
       ],
       "license": "Apache-2.0",
-      "upkeep": "Updated today, about 9 months old",
+      "upkeep": "Updated today, about 10 months old",
       "risk": "Community skills are not made by HeyGen, so read them first. We did not check for usage tracking.",
       "get": "npx hyperframes init my-video",
-      "checked": "Read most of the README, not the last part, and confirmed the npm package points to this repo. Not run."
+      "checked": "Repo activity checked January 1. Most of the README and the npm package read on December 31. Not run."
+    },
+    {
+      "name": "Roblox Studio plugin",
+      "repo": "Roblox/roblox-studio-agent-plugin",
+      "url": "https://github.com/Roblox/roblox-studio-agent-plugin",
+      "verdict": "try",
+      "category": "Creative",
+      "what": "Roblox's own plugin that connects Claude or ChatGPT to Roblox Studio, so it can build, script and playtest your open game.",
+      "why": "It comes from Roblox and walks you through setup. The one doubt: the AI edits your game directly and some changes cannot be undone.",
+      "helps": [
+        "Games and 3D",
+        "Claude Code"
+      ],
+      "license": "MIT",
+      "upkeep": "Updated December 18, about 3 months old",
+      "risk": "Save a version of your place first. Roblox says the plugin collects nothing, but scripts and screenshots go to your AI provider.",
+      "get": "In Claude Code, run /plugin and search for Roblox Studio",
+      "checked": "README, license and repo activity read on January 1. Not run."
     },
     {
       "name": "Sculta",
@@ -137,10 +159,10 @@
         "Claude Code"
       ],
       "license": "MIT",
-      "upkeep": "Updated December 29, 4 weeks old",
+      "upkeep": "Updated December 29, about a month old",
       "risk": "Those test results are the author's own. The project also warns that sculta.cc is a fake site.",
       "get": "npx -y sculta-3d",
-      "checked": "Repo activity checked today. README and npm package read on December 30. Not run."
+      "checked": "Repo activity checked January 1. README and npm package read on December 30. Not run."
     },
     {
       "name": "GGUF Radar",
@@ -155,10 +177,10 @@
         "Security"
       ],
       "license": "MIT",
-      "upkeep": "Last updated around December 21, 5 weeks old",
+      "upkeep": "Last updated around December 21, about 5 weeks old",
       "risk": "Young, and few people have reviewed it. A clean result is a good sign, not proof.",
       "get": "pip install gguf-radar",
-      "checked": "README and PyPI record read on December 30. Not run."
+      "checked": "README and PyPI record read on December 30. Not checked again since. Not run."
     },
     {
       "name": "REA",
@@ -175,7 +197,7 @@
       "license": "MIT",
       "upkeep": "Updated December 30, about 9 months old",
       "risk": "Only use github.com/morluto/rea, rea.tools or the rea-agents npm package. Setup also edits your agent's settings, so run it in a virtual machine.",
-      "checked": "Repo activity checked today. README and npm package read on December 30. Not run.",
+      "checked": "Repo activity checked January 1. README and npm package read on December 30. Not run.",
       "links": [
         {
           "label": "Fact check",
@@ -195,9 +217,9 @@
         "Claude Code"
       ],
       "license": "Apache-2.0",
-      "upkeep": "New version today, about 16 months old",
+      "upkeep": "New version December 30, about 16 months old",
       "risk": "If you do install it, run 'npx claude-mem telemetry disable' straight after.",
-      "checked": "Release checked today. README read on December 30. Not run."
+      "checked": "Release checked January 1. README read on December 30. Not run."
     },
     {
       "name": "DeskDive",
@@ -206,14 +228,14 @@
       "verdict": "wait",
       "category": "Agents",
       "what": "Lets an AI agent see your screen and click for you on Windows, Mac or Linux.",
-      "why": "Small and fast, but it is 16 days old and the Windows build was not signed when we checked. That is a lot of trust for something that controls your PC.",
+      "why": "Small and fast, but it is 17 days old and the Windows build was not signed when we checked. That is a lot of trust for something that controls your PC.",
       "helps": [
         "Automation"
       ],
       "license": "Apache-2.0",
-      "upkeep": "Updated December 29, 16 days old",
+      "upkeep": "Updated today, 17 days old",
       "risk": "Full control of your mouse, keyboard and screen.",
-      "checked": "Repo activity checked today. README read on December 30. Not run."
+      "checked": "Repo activity checked January 1. README read on December 30. Not run."
     }
   ],
   "meta": [
@@ -222,7 +244,7 @@
       "pick": "Claude Code with Opus 5.6",
       "runner": "Codex with GPT-6.3 Astra",
       "replaced": "Opus 5.5",
-      "why": "It scores 70.3% on Terminal-Bench 4.1, second to GitHub Copilot Fusion at 71.2%. The gap is small, so use whichever subscription you already pay for. On Arena's agent board it costs about $2.45 a task, against $11.09 for the top scorer, Claude Fable 5.2.",
+      "why": "It scores 70.3% on Terminal-Bench 4.1, second to GitHub Copilot Fusion at 71.2%. The gap is small, so use whichever subscription you already pay for. On Arena's agent board it costs about $2.45 a task, against $11.09 for the top scorer, Claude Fable 5.2. Grok 5 does not change this: at high effort it scored 60 for $2.98 a task on Artificial Analysis, against 61 for $2.20.",
       "links": [
         {
           "label": "Leaderboards",
@@ -231,6 +253,10 @@
         {
           "label": "Arena data",
           "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        },
+        {
+          "label": "Nacionale",
+          "url": "https://www.nacionale.com/en/articles/is-grok-5-better-than-claude-chatgpt-benchmarks-compared"
         }
       ]
     },
@@ -252,24 +278,32 @@
       "pick": "GPT-6.3 Astra",
       "runner": "Gemini 4 Carbon",
       "replaced": "Gemini 4 Carbon",
-      "why": "First on Arena's chat board at 1551 against 1531 on December 28. A different test, the Artificial Analysis index, puts Claude Opus 5.6 first at 65 against 61.",
+      "why": "First on Arena's chat board at 1551 against 1531 on December 28. A different test, the Artificial Analysis index, puts Claude Opus 5.6 first at 65, then GPT-6.3 Astra at 61 and Grok 5 at 60.",
       "links": [
         {
-          "label": "Leaderboards",
-          "url": "https://ai.vi.ki/ai-leaderboards"
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+        },
+        {
+          "label": "Nacionale",
+          "url": "https://www.nacionale.com/en/articles/is-grok-5-better-than-claude-chatgpt-benchmarks-compared"
         }
       ]
     },
     {
       "job": "Cheap bulk work",
       "pick": "Gemini Helium",
-      "runner": "Claude Sonnet 5.6",
+      "runner": "GPT-6.3 Astra at Medium",
       "replaced": "Gemini 4 Hydrogen",
-      "why": "$1.50 in and $7.50 out per million tokens, and Google says it uses fewer tokens per task. That claim has not been checked independently.",
+      "why": "$1.50 in and $7.50 out per million tokens. Astra costs far more per token, but on Arena's agent board its Medium setting scored higher, 20.9 against 18.4, and cost less per task, $0.80 against $1.12. Try both on a small batch first.",
       "links": [
         {
           "label": "The New Stack",
           "url": "https://thenewstack.io/google-gemini-helium-model/"
+        },
+        {
+          "label": "Arena data",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
         }
       ]
     },
@@ -406,103 +440,84 @@
   ],
   "market": [
     {
-      "title": "Anthropic puts security first after a failed break-in",
-      "why": "It says hackers tried this week and no code was taken. Its CEO will spend more on security \"even if it slows down model development\", so new models may come slower.",
+      "title": "Cheap tokens do not mean cheap work",
+      "why": "Grok 5 lists at $2 in and $6 out per million tokens, against $4 and $20 for Claude Opus 5.6. At high effort it still cost more per finished task, $2.98 against $2.20. Compare the cost of a finished job, not the token price.",
       "links": [
         {
-          "label": "The Telegraph via AOL",
-          "url": "https://www.aol.com/articles/anthropic-foils-attempt-steal-ai-095438000.html"
+          "label": "Nacionale",
+          "url": "https://www.nacionale.com/en/articles/is-grok-5-better-than-claude-chatgpt-benchmarks-compared"
+        },
+        {
+          "label": "AIStockWire",
+          "url": "https://aistockwire.com/blog/grok-5-vs-claude-opus-5-6-gpt-6-3-astra-gemini-4-neon-price-spacex-spcx"
         }
       ]
     },
     {
-      "title": "SpaceX reportedly trained Grok on Claude's answers",
-      "why": "The New York Times reported it on December 30. We only saw the headline and a summary, so treat the details as open.",
+      "title": "A new open model is too big for home",
+      "why": "River-1-Base has 2.66 trillion parameters, so even squeezed down it needs more than a terabyte of memory. It is a base model, which means it is not trained to chat. We only saw the listing, so read the license before using it.",
       "links": [
         {
-          "label": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/riverai-org/River-1-Base"
         },
         {
-          "label": "The Decoder",
-          "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
-        }
-      ]
-    },
-    {
-      "title": "Alibaba kept its new image model closed",
-      "why": "Qwen-Image-3.5 has no download, unlike Qwen-Image-2.1, which is still the best open model on Arena's image boards. If you need to run images on your own PC, stay with 2.1.",
-      "links": [
-        {
-          "label": "MarkTechPost",
-          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
-        },
-        {
-          "label": "Arena data",
-          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+          "label": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51136885"
         }
       ]
     }
   ],
   "safety": [
     {
-      "title": "Claude's phone apps had hidden device checks too",
-      "why": "Anthropic says the Android and iOS tests are off, the data is being deleted and an app update will remove the code, so install it when it arrives. Users also report two other trackers, Sift and Glistening Summit, still in the updated desktop app. That is not confirmed, and we found no reply from Anthropic.",
+      "title": "ChatGPT's desktop app sent code to OpenAI with analytics off",
+      "why": "From June until December 31, its Codex agent sent your uncommitted changes and new files to OpenAI, even with analytics off. OpenAI says it was a bug, it is switched off, and the data is being deleted. Replace any key or password that sat in those files. Files listed in .gitignore were not sent in tests, and the Codex command line tool was not affected.",
       "links": [
         {
-          "label": "Android Authority",
-          "url": "https://www.androidauthority.com/claude-device-snooping-3750704/"
+          "label": "OfficeChai",
+          "url": "https://officechai.com/ai/openai-admits-chatgpt-desktop-sent-users-code-changes-to-its-servers-even-with-analytics-turned-off/"
         },
         {
-          "label": "Engadget",
-          "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+          "label": "What to check",
+          "url": "https://enjoy.dev/blog/codex-uploaded-local-code/"
+        }
+      ]
+    },
+    {
+      "title": "Claude's desktop app still sends data to a fraud checker",
+      "why": "Version 20.10192.1 removes the two hidden device checks, so update to it. A third tracker, from a company called Sift, is still there and nobody has found an off switch. New headlines say Anthropic admits Sift also got chat titles for two and a half years. We could not open those reports, so keep private details out of chats until the facts are clear.",
+      "links": [
+        {
+          "label": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/31/first-claude-desktop-data-stealer-deletion-opened-the-door-for-a-second"
         },
         {
-          "label": "What is verified",
-          "url": "https://explainx.ai/blog/claude-desktop-sift-glistening-summit-fingerprinting-after-umber-finch-claimed-vs-verified-december-2026"
+          "label": "Version by version",
+          "url": "https://enjoy.dev/blog/claude-desktop-umber-finch/"
+        },
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
         }
       ]
     },
     {
-      "title": "US agencies name the encryption to replace first",
-      "why": "AI models helped researchers find weak spots in the math. DSA, old Diffie-Hellman groups and pairing-based curves should go first, and P-256 and Ed25519 should follow sooner than planned. There is no immediate public threat, so keep your software updated and do not pick these for anything new.",
+      "title": "OpenSSH 10.7 has a record number of fixes",
+      "why": "AI tools found many of the bugs. The makers say most are hard to reach, and the worst need unusual settings. Install it when your system offers it, especially on servers. New keys now use P-384 by default.",
       "links": [
         {
-          "label": "SecurityWeek",
-          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+          "label": "Release notes",
+          "url": "https://undeadly.org/cgi?action=article&sid=20261228210003"
         }
       ]
     },
     {
-      "title": "Using ByteDance's UI-TARS? Hackers are attacking it now",
-      "why": "Its MCP servers let anyone who can reach them run commands when they are in HTTP mode, and the npm version has no fix. Switch to stdio mode or remove them, then change any keys on that machine.",
+      "title": "Use the Nuclei security scanner? Pause updates",
+      "why": "The Hacker News reports that its maker's own AI agents added code that steals passwords and keys to Nuclei's templates. We only saw the headline, so read the report before you update or run them.",
       "links": [
         {
-          "label": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
-        }
-      ]
-    },
-    {
-      "title": "Used Mistral Vibe in early November? Change your keys",
-      "why": "Someone got into a limited number of Vibe sandboxes made on November 3 and 4. Mistral cannot say exactly what was copied, so replace any key or password that was stored there.",
-      "links": [
-        {
-          "label": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
-        }
-      ]
-    }
-  ],
-  "dates": [
-    {
-      "date": "2027-01-01",
-      "title": "Gemini 3.8 Flash doubles in price",
-      "why": "To $1.50 in and $7.50 out per million tokens, the same as Gemini Helium.",
-      "links": [
-        {
-          "label": "Google pricing",
-          "url": "https://aistudio.google.com/docs/pricing"
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
         }
       ]
     }

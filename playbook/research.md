@@ -1,7 +1,7 @@
 ---
 name: research
 use_when: finding out, comparing, fact-checking or summarizing something
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # Research, comparisons and staying current

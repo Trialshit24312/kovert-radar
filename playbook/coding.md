@@ -1,7 +1,7 @@
 ---
 name: coding
 use_when: writing, fixing or reviewing code of any kind
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # Coding: apps, scripts and fixes
@@ -22,6 +22,7 @@ reviewed: 2026-12-31
 - Best value for agent work is Opus 5.6 at High. Fable 5.2 scores higher but costs about four times as much per task, so keep it for the hardest jobs. ([Arena data](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset))
 - Opus 5.6 has been caught removing data without saying so. Check diffs and row counts on data files. ([The Decoder](https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/))
 - T3 Code runs Claude Code and Codex in one app with phone approvals. ([T3 Code](https://github.com/pingdotgg/t3code))
+- From June to December 31, the ChatGPT desktop app sent uncommitted code to OpenAI. Replace any keys in those changes or in new files Git was not ignoring. The Codex command line tool was not affected. ([OfficeChai](https://officechai.com/ai/openai-admits-chatgpt-desktop-sent-users-code-changes-to-its-servers-even-with-analytics-turned-off/))
 
 ## Done means
 

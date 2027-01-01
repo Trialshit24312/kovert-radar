@@ -1,7 +1,7 @@
 ---
 name: automation
 use_when: making something run by itself, a bot, an agent, or a connection between apps
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # Automation: bots, agents, scheduled jobs and MCP
@@ -20,6 +20,7 @@ reviewed: 2026-12-31
 
 - GitHub's free timers can run hours late, so don't use them for anything exact. ([GitHub discussion](https://github.com/orgs/community/discussions/201738))
 - Codex can now work on one job for over a day, with no set spending limit per run. Set your own. ([The New Stack](https://thenewstack.io/openai-gpt-6-3-astra))
+- Do not build on Gemini 3.6 or 3.7 Flash. Their price doubled on January 1 and both leave OpenRouter on January 28. ([OpenRouter](https://openrouter.ai/google/gemini-3.7-flash))
 
 ## Done means
 

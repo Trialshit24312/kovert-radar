@@ -1,7 +1,7 @@
 ---
 name: computer
 use_when: clicking through apps or sites, organizing files, or fixing a computer problem
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # Doing things on a PC, phone or website

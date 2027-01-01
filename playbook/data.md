@@ -1,7 +1,7 @@
 ---
 name: data
 use_when: working with numbers, tables, spreadsheets, charts or dashboards
-reviewed: 2026-12-31
+reviewed: 2027-01-01
 ---
 
 # Data, spreadsheets and charts
