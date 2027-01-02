@@ -1,7 +1,7 @@
 ---
 name: claude-setup
 use_when: improving how Claude works, writing skills or prompts, or picking a model
-reviewed: 2027-01-01
+reviewed: 2027-01-02
 ---
 
 # Claude itself: skills, plugins, prompts and models

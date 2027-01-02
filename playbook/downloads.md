@@ -1,7 +1,7 @@
 ---
 name: downloads
 use_when: picking, installing or recommending anything
-reviewed: 2027-01-01
+reviewed: 2027-01-02
 ---
 
 # Choosing a tool, repo, app or model
@@ -20,6 +20,7 @@ reviewed: 2027-01-01
 - Wait on claude-mem: tracking is on by default and it updates itself. ([claude-mem](https://github.com/thedotmack/claude-mem))
 - sculta.cc is a fake site for Sculta. Use only the GitHub repo or npm. ([Sculta](https://github.com/wrong-nebula/sculta))
 - Local model for a 24 GB graphics card: Qwen4 35B-A3B in the UD-IQ4_XS size. A small hands-on test found it faster than Qwen3.8 27B and at least as good. With little free system memory, use Qwen3.8 27B. ([ComputingForGeeks](https://computingforgeeks.com/qwen4-vs-qwen3-8-27b/))
+- Be wary of GitHub projects with hundreds of stars but no forks and no open issues. Five such Windows downloads, four music plugins and a Grok command line tool, appeared in December. Not proven bad, but get those from the maker's own site. (radar)
 
 ## Done means
 

@@ -1,7 +1,7 @@
 ---
 name: images
 use_when: making or editing pictures, icons, logos, thumbnails or textures
-reviewed: 2027-01-01
+reviewed: 2027-01-02
 ---
 
 # Images, logos and graphics

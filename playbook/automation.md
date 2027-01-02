@@ -1,7 +1,7 @@
 ---
 name: automation
 use_when: making something run by itself, a bot, an agent, or a connection between apps
-reviewed: 2027-01-01
+reviewed: 2027-01-02
 ---
 
 # Automation: bots, agents, scheduled jobs and MCP
@@ -20,7 +20,8 @@ reviewed: 2027-01-01
 
 - GitHub's free timers can run hours late, so don't use them for anything exact. ([GitHub discussion](https://github.com/orgs/community/discussions/201738))
 - Codex can now work on one job for over a day, with no set spending limit per run. Set your own. ([The New Stack](https://thenewstack.io/openai-gpt-6-3-astra))
-- Do not build on Gemini 3.6 or 3.7 Flash. Their price doubled on January 1 and both leave OpenRouter on January 28. ([OpenRouter](https://openrouter.ai/google/gemini-3.7-flash))
+- Do not build on Gemini 3.6 or 3.7 Flash, which leave OpenRouter on January 28. Gemini 3.8 Flash doubled in price too, so the newer Gemini Helium now costs less. (radar)
+- Pin outside GitHub Actions to a full commit hash, not a tag like v3. On January 1 changed tags made ProjectDiscovery's actions print secrets into job logs. ([StepSecurity](https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing))
 
 ## Done means
 

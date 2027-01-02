@@ -1,10 +1,18 @@
 ---
 name: changelog
 use_when: seeing what changed in the advice
-reviewed: 2027-01-01
+reviewed: 2027-01-02
 ---
 
 # What changed
+
+## 2027-01-02
+
+- security: Anthropic confirmed that Claude apps sent chat titles to Sift, so the advice is now which version to use.
+- security: added safe versions for Nuclei, because its old signing key leaked on January 1.
+- automation: pin GitHub Actions to a commit hash, because changed tags leaked secrets on January 1.
+- automation: Gemini 3.8 Flash doubled in price too, so Gemini Helium is now the cheaper choice.
+- downloads: added a warning about starred projects with no forks or issues, because five turned up in the radar's data.
 
 ## 2027-01-01
 
